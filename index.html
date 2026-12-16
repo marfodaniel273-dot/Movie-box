@@ -891,6 +891,8 @@ onAuthStateChanged(auth, async user => {
         try {
 
             console.log("Current User UID:", user.uid);
+            $("adminStatus").textContent =
+    "Your signed-in UID: " + user.uid;
 
             const adminDoc = await getDoc(
                 doc(db, "admins", user.uid)
