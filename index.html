@@ -581,7 +581,7 @@ and enjoy your favourite films in one place.
 
 
 <!-- ADMIN DASHBOARD -->
-
+<p id="adminStatus" style="padding:15px; color:#ff7777;"></p>
 <section class="admin" id="adminDashboard">
 
 <h2>⚙ MovieBox Admin Dashboard</h2>
@@ -886,7 +886,7 @@ onAuthStateChanged(auth, async user => {
         $("profileEmail").textContent =
             "Email: " + user.email;
 
-        $("adminMessage").textContent = "Checking administrator access...";
+        $("adminStatus").textContent = "Checking administrator access...";
 
         try {
 
@@ -912,7 +912,7 @@ onAuthStateChanged(auth, async user => {
 
             } else {
 
-                $("adminMessage").textContent =
+                $("adminStatus").textContent =
                     "Admin document not found for your User UID.";
 
             }
@@ -923,7 +923,7 @@ onAuthStateChanged(auth, async user => {
 
             $("adminDashboard").style.display = "none";
 
-            $("adminMessage").textContent =
+            $("adminStatus").textContent =
                 "Admin check failed: " + error.message;
 
             console.error("Admin check error:", error);
