@@ -20,8 +20,8 @@ body {
 }
 
 header {
-    height: 75px;
-    padding: 0 5%;
+    min-height: 75px;
+    padding: 12px 5%;
     background: #101116;
     display: flex;
     align-items: center;
@@ -40,13 +40,12 @@ header {
 
 nav {
     display: flex;
-    gap: 25px;
+    gap: 22px;
 }
 
 nav a {
     color: #ddd;
     text-decoration: none;
-    font-size: 14px;
 }
 
 nav a:hover {
@@ -60,7 +59,7 @@ nav a:hover {
 }
 
 .search {
-    width: 190px;
+    width: 180px;
     padding: 12px;
     background: #252630;
     border: 1px solid #393943;
@@ -69,44 +68,110 @@ nav a:hover {
 }
 
 button {
-    border: none;
-    padding: 11px 18px;
-    border-radius: 6px;
     background: #ed2929;
     color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
 }
 
 button:hover {
-    background: #b91515;
+    background: #bd1717;
 }
 
+/* ACCOUNT DROPDOWN */
+
+.account-area {
+    position: relative;
+}
+
+.account-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 290px;
+    padding: 20px;
+    background: #191a24;
+    border: 1px solid #383945;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px #0009;
+    z-index: 200;
+}
+
+.account-menu.show {
+    display: block;
+}
+
+.account-menu h3 {
+    margin-bottom: 15px;
+}
+
+.account-menu p {
+    color: #bbb;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.account-menu input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #444;
+    background: #252630;
+    color: white;
+    border-radius: 6px;
+}
+
+.account-menu button {
+    width: 100%;
+    margin-top: 9px;
+}
+
+.account-menu a {
+    color: #ff5555;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.account-menu .secondary {
+    background: #30313c;
+}
+
+#accountMessage {
+    font-size: 12px;
+    color: #ff7777;
+    overflow-wrap: anywhere;
+}
+
+/* HERO */
+
 .hero {
-    min-height: 460px;
-    padding: 110px 7%;
+    min-height: 440px;
+    padding: 100px 7%;
     display: flex;
     align-items: center;
     background:
-    linear-gradient(90deg, #08090d 5%, transparent 100%),
-    linear-gradient(0deg, #08090d, transparent 55%),
-    linear-gradient(120deg, #541515, #171a35, #08090d);
+    linear-gradient(90deg, #08090d, transparent),
+    linear-gradient(120deg, #591515, #171a35, #08090d);
 }
 
 .hero-content {
-    max-width: 570px;
+    max-width: 550px;
 }
 
 .badge {
-    color: #ff4444;
-    font-weight: bold;
+    color: #ff4545;
     letter-spacing: 3px;
+    font-weight: bold;
     margin-bottom: 15px;
 }
 
 .hero h1 {
-    font-size: 52px;
-    margin-bottom: 18px;
+    font-size: 48px;
+    margin-bottom: 20px;
 }
 
 .hero p {
@@ -115,12 +180,13 @@ button:hover {
     margin-bottom: 25px;
 }
 
+/* SECTIONS */
+
 .section {
     padding: 30px 5%;
 }
 
 .section h2 {
-    font-size: 23px;
     margin-bottom: 22px;
 }
 
@@ -132,15 +198,15 @@ button:hover {
 }
 
 .category-list button {
-    background: #20212b;
-    border: 1px solid #373743;
+    background: #252630;
     white-space: nowrap;
 }
 
-.category-list button.active,
-.category-list button:hover {
+.category-list button.active {
     background: #ed2929;
 }
+
+/* MOVIES */
 
 .movie-container {
     display: grid;
@@ -149,21 +215,16 @@ button:hover {
 }
 
 .movie-card {
-    background: #15161e;
+    background: #171821;
     border-radius: 10px;
     overflow: hidden;
-    transition: transform .25s;
-}
-
-.movie-card:hover {
-    transform: translateY(-6px);
 }
 
 .movie-card img {
     width: 100%;
     height: 260px;
     object-fit: cover;
-    background: #242530;
+    background: #252630;
 }
 
 .movie-info {
@@ -183,77 +244,103 @@ button:hover {
 
 .movie-info button {
     width: 100%;
-    font-size: 12px;
 }
 
-.empty {
-    color: #aaa;
-    padding: 15px 0;
+/* LOGIN FORM */
+
+.auth-box {
+    display: none;
+    padding: 20px 0;
 }
 
-.form-box {
-    max-width: 400px;
-    margin: 35px auto;
-    padding: 30px;
-    background: #171821;
-    border-radius: 12px;
-}
-
-.form-box h2 {
-    margin-bottom: 20px;
-}
-
-.form-box input {
+.auth-box input {
     width: 100%;
-    padding: 14px;
-    margin: 8px 0;
+    padding: 12px;
+    margin: 7px 0;
     border-radius: 6px;
-    border: 1px solid #393943;
+    border: 1px solid #444;
     background: #252630;
     color: white;
 }
 
-.form-box button {
+.auth-box button {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
-.form-box p {
-    color: #ccc;
-    margin-top: 15px;
-    text-align: center;
-}
-
-.form-box a {
-    color: #ff4545;
-    cursor: pointer;
-}
-
-#message {
-    color: #ff7777;
+.auth-box p {
+    color: #bbb;
+    margin-top: 12px;
     font-size: 13px;
 }
 
-.profile {
+.auth-box a {
+    color: #ff5555;
+    cursor: pointer;
+}
+
+/* ADMIN DASHBOARD */
+
+.admin {
     display: none;
-    max-width: 600px;
-    margin: 30px auto;
+    max-width: 1050px;
+    margin: 40px auto;
     padding: 25px;
     background: #171821;
     border-radius: 12px;
 }
 
-.profile p {
-    color: #bbb;
-    margin: 15px 0;
+.admin h2 {
+    margin-bottom: 20px;
+    color: #ff4545;
 }
+
+.admin h3 {
+    margin: 20px 0;
+}
+
+.admin input,
+.admin textarea,
+.admin select {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #252630;
+    color: white;
+}
+
+.admin textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.admin button {
+    margin: 8px 0;
+}
+
+.admin-movie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px;
+    border-bottom: 1px solid #383945;
+}
+
+.admin-movie button {
+    background: #a71919;
+}
+
+/* PLAYER */
 
 .player {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: #000;
+    background: black;
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -267,12 +354,14 @@ button:hover {
     max-height: 75vh;
 }
 
+/* FOOTER */
+
 footer {
     background: #111219;
-    padding: 35px;
     text-align: center;
-    color: #999;
-    margin-top: 50px;
+    padding: 35px;
+    color: #aaa;
+    margin-top: 45px;
 }
 
 footer h2 {
@@ -281,31 +370,36 @@ footer h2 {
 }
 
 @media(max-width: 850px) {
-    .movie-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     header {
-        height: auto;
-        padding: 17px 4%;
         flex-wrap: wrap;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .hero h1 {
         font-size: 38px;
     }
+
 }
 
 @media(max-width: 550px) {
+
     header {
-        justify-content: space-between;
+        padding: 15px 4%;
     }
 
     nav {
         order: 3;
         width: 100%;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 13px;
     }
 
     .header-right {
@@ -317,9 +411,17 @@ footer h2 {
         min-width: 0;
     }
 
+    .account-area {
+        flex-shrink: 0;
+    }
+
+    .account-menu {
+        width: min(290px, calc(100vw - 24px));
+    }
+
     .hero {
-        min-height: 360px;
-        padding: 65px 6%;
+        min-height: 350px;
+        padding: 60px 6%;
     }
 
     .hero h1 {
@@ -332,12 +434,13 @@ footer h2 {
     }
 
     .movie-card img {
-        height: 220px;
+        height: 210px;
     }
 
     .section {
         padding: 25px 4%;
     }
+
 }
 </style>
 </head>
@@ -352,17 +455,76 @@ footer h2 {
 <a href="#home">Home</a>
 <a href="#movies">Movies</a>
 <a href="#categories">Categories</a>
-<a href="#account">Account</a>
 </nav>
 
 <div class="header-right">
-<input class="search" id="search" placeholder="Search movies...">
-<button id="accountButton">Login</button>
+
+<input
+class="search"
+id="search"
+placeholder="Search movies..."
+>
+
+<div class="account-area">
+
+<button id="accountButton">Account ▾</button>
+
+<div class="account-menu" id="accountMenu">
+
+<div id="loggedOut">
+
+<div class="auth-box" id="authBox">
+
+<h3 id="formTitle">Welcome Back</h3>
+
+<input id="name" placeholder="Full Name" style="display:none">
+
+<input id="email" type="email" placeholder="Email Address">
+
+<input id="password" type="password" placeholder="Password">
+
+<button id="showPassword" class="secondary">
+Show Password
+</button>
+
+<button id="submitAuth">Login</button>
+
+<button id="googleLogin" class="secondary">
+Continue with Google
+</button>
+
+<p id="switchText">
+New to MovieBox?
+<a id="switchMode">Create Account</a>
+</p>
+
+<p id="accountMessage"></p>
+
+</div>
+
+</div>
+
+<div id="loggedIn" style="display:none">
+
+<h3>My Account</h3>
+
+<p id="profileName"></p>
+<p id="profileEmail"></p>
+
+<button id="logoutButton">Logout</button>
+
+</div>
+
+</div>
+
+</div>
+
 </div>
 
 </header>
 
-<!-- HERO -->
+
+<!-- HOME -->
 
 <section class="hero" id="home">
 
@@ -373,7 +535,7 @@ footer h2 {
 <h1>Unlimited Entertainment</h1>
 
 <p>
-Discover exciting movies, explore different genres
+Discover amazing movies, explore exciting categories
 and enjoy your favourite films in one place.
 </p>
 
@@ -382,6 +544,7 @@ and enjoy your favourite films in one place.
 </div>
 
 </section>
+
 
 <!-- CATEGORIES -->
 
@@ -403,6 +566,7 @@ and enjoy your favourite films in one place.
 
 </section>
 
+
 <!-- MOVIES -->
 
 <section class="section" id="movies">
@@ -410,54 +574,73 @@ and enjoy your favourite films in one place.
 <h2>🔥 Popular Movies</h2>
 
 <div class="movie-container" id="movieContainer">
-
-<p class="empty">Loading movies...</p>
-
+<p>Loading movies...</p>
 </div>
 
 </section>
 
-<!-- ACCOUNT -->
 
-<section id="account">
+<!-- ADMIN DASHBOARD -->
 
-<div class="form-box" id="authForm">
+<section class="admin" id="adminDashboard">
 
-<h2 id="formTitle">Welcome Back</h2>
+<h2>⚙ MovieBox Admin Dashboard</h2>
 
-<input id="name" placeholder="Full Name" style="display:none">
+<p>Manage your authorised movie catalogue here.</p>
 
-<input id="email" type="email" placeholder="Email Address">
+<h3>Add a Movie</h3>
 
-<input id="password" type="password" placeholder="Password">
+<form id="movieForm">
 
-<button type="button" id="showPassword">Show Password</button>
+<input id="movieTitle"
+placeholder="Movie title"
+required>
 
-<button type="button" id="submitAuth">Login</button>
+<textarea id="movieDescription"
+placeholder="Movie description"
+required></textarea>
 
-<button type="button" id="googleLogin">Continue with Google</button>
+<input id="moviePoster"
+type="url"
+placeholder="Movie poster image URL"
+required>
 
-<p id="switchText">
-New to MovieBox?
-<a id="switchMode">Create Account</a>
-</p>
+<input id="movieVideo"
+type="url"
+placeholder="Authorised video URL"
+required>
 
-<p id="message"></p>
+<select id="movieGenre" required>
 
-</div>
+<option value="">Select Category</option>
+<option>Action</option>
+<option>Comedy</option>
+<option>Adventure</option>
+<option>Romance</option>
+<option>Sci-Fi</option>
+<option>Drama</option>
 
-<div class="profile" id="profile">
+</select>
 
-<h2>My Account</h2>
+<input id="movieYear"
+type="number"
+placeholder="Release year"
+min="1888"
+max="2100"
+required>
 
-<p id="profileName"></p>
-<p id="profileEmail"></p>
+<button type="submit">Add Movie</button>
 
-<button id="logoutButton">Logout</button>
+<p id="adminMessage"></p>
 
-</div>
+</form>
+
+<h3>Manage Movies</h3>
+
+<div id="adminMovieList"></div>
 
 </section>
+
 
 <!-- VIDEO PLAYER -->
 
@@ -469,6 +652,7 @@ New to MovieBox?
 
 </div>
 
+
 <footer>
 
 <h2>MOVIEBOX</h2>
@@ -478,6 +662,7 @@ New to MovieBox?
 <p>© 2026 MovieBox</p>
 
 </footer>
+
 
 <script type="module">
 
@@ -498,38 +683,73 @@ updateProfile
 import {
 getFirestore,
 collection,
-getDocs
+getDocs,
+getDoc,
+doc,
+addDoc,
+deleteDoc,
+serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
 const firebaseConfig = {
+
 apiKey: "AIzaSyCojhflfjp7QtERCPFrvIsHQCniqkQGhkE",
+
 authDomain: "movie-box-ae854.firebaseapp.com",
+
 projectId: "movie-box-ae854",
+
 storageBucket: "movie-box-ae854.firebasestorage.app",
+
 messagingSenderId: "453914268420",
+
 appId: "1:453914268420:web:aaf69b7bd2d726733ef651"
+
 };
 
+
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
+
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
 
 let registerMode = false;
 let movies = [];
+let isAdmin = false;
 
 
-/* AUTH FORM */
+/* ACCOUNT DROPDOWN */
 
-$("switchMode").addEventListener("click", () => {
+$("accountButton").addEventListener("click", () => {
 
-registerMode = !registerMode;
+$("accountMenu").classList.toggle("show");
+
+});
+
+
+document.addEventListener("click", event => {
+
+if(!event.target.closest(".account-area")) {
+
+$("accountMenu").classList.remove("show");
+
+}
+
+});
+
+
+/* LOGIN / REGISTER SWITCH */
+
+function updateAuthForm() {
 
 $("formTitle").textContent =
-registerMode ? "Create Your Account" : "Welcome Back";
+registerMode ? "Create Account" : "Welcome Back";
 
 $("submitAuth").textContent =
 registerMode ? "Register" : "Login";
@@ -539,49 +759,64 @@ registerMode ? "block" : "none";
 
 $("switchText").innerHTML =
 registerMode
-? 'Already registered? <a id="switchMode">Login</a>'
+? 'Already have an account? <a id="switchMode">Login</a>'
 : 'New to MovieBox? <a id="switchMode">Create Account</a>';
 
-$("switchMode").addEventListener("click", switchForm);
+$("switchMode").addEventListener("click", () => {
 
-$("message").textContent = "";
+registerMode = !registerMode;
+
+updateAuthForm();
 
 });
 
-function switchForm() {
-$("switchMode").click();
 }
 
+$("switchMode").addEventListener("click", () => {
 
-/* PASSWORD */
+registerMode = !registerMode;
+
+updateAuthForm();
+
+});
+
+
+/* PASSWORD VISIBILITY */
 
 $("showPassword").addEventListener("click", () => {
 
 const input = $("password");
 
-input.type = input.type === "password" ? "text" : "password";
+input.type =
+input.type === "password" ? "text" : "password";
 
 $("showPassword").textContent =
-input.type === "password" ? "Show Password" : "Hide Password";
+input.type === "password"
+? "Show Password"
+: "Hide Password";
 
 });
 
 
-/* REGISTER AND LOGIN */
+/* EMAIL LOGIN AND REGISTRATION */
 
 $("submitAuth").addEventListener("click", async () => {
 
 const email = $("email").value.trim();
+
 const password = $("password").value;
+
 const name = $("name").value.trim();
 
-$("message").textContent = "Please wait...";
+$("accountMessage").textContent = "Please wait...";
 
 try {
 
 if(registerMode) {
 
-if(!name) throw new Error("Enter your name.");
+if(!name) {
+throw new Error("Enter your full name.");
+}
 
 const result = await createUserWithEmailAndPassword(
 auth, email, password
@@ -599,11 +834,11 @@ auth, email, password
 
 }
 
-$("message").textContent = "Successful!";
+$("accountMessage").textContent = "Successful!";
 
 } catch(error) {
 
-$("message").textContent = error.message;
+$("accountMessage").textContent = error.message;
 
 }
 
@@ -620,7 +855,7 @@ await signInWithPopup(auth, provider);
 
 } catch(error) {
 
-$("message").textContent = error.message;
+$("accountMessage").textContent = error.message;
 
 }
 
@@ -636,14 +871,15 @@ await signOut(auth);
 });
 
 
-/* USER PROFILE */
+/* AUTHENTICATION AND ADMIN CHECK */
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
 
 if(user) {
 
-$("authForm").style.display = "none";
-$("profile").style.display = "block";
+$("loggedOut").style.display = "none";
+
+$("loggedIn").style.display = "block";
 
 $("profileName").textContent =
 "Name: " + (user.displayName || "MovieBox User");
@@ -651,25 +887,44 @@ $("profileName").textContent =
 $("profileEmail").textContent =
 "Email: " + user.email;
 
-$("accountButton").textContent = "My Account";
+try {
 
-} else {
+const adminDoc = await getDoc(
+doc(db, "admins", user.uid)
+);
 
-$("authForm").style.display = "block";
-$("profile").style.display = "none";
+isAdmin = adminDoc.exists();
 
-$("accountButton").textContent = "Login";
+} catch(error) {
+
+isAdmin = false;
+
+console.error(error);
 
 }
 
-});
+$("adminDashboard").style.display =
+isAdmin ? "block" : "none";
 
+if(isAdmin) {
 
-/* OPEN ACCOUNT */
+loadAdminMovies();
 
-$("accountButton").addEventListener("click", () => {
+}
 
-$("account").scrollIntoView({behavior:"smooth"});
+} else {
+
+$("loggedOut").style.display = "block";
+
+$("authBox").style.display = "block";
+
+$("loggedIn").style.display = "none";
+
+$("adminDashboard").style.display = "none";
+
+isAdmin = false;
+
+}
 
 });
 
@@ -678,32 +933,32 @@ $("account").scrollIntoView({behavior:"smooth"});
 
 async function loadMovies() {
 
-const container = $("movieContainer");
-
 try {
 
-const snapshot = await getDocs(collection(db, "movies"));
+const snapshot = await getDocs(
+collection(db, "movies")
+);
 
-movies = snapshot.docs.map(doc => ({
-id: doc.id,
-...doc.data()
+movies = snapshot.docs.map(item => ({
+id: item.id,
+...item.data()
 }));
 
 displayMovies(movies);
 
 if(movies.length === 0) {
 
-container.innerHTML =
-'<p class="empty">No movies available yet. Check back soon!</p>';
+$("movieContainer").innerHTML =
+"<p>No movies available yet.</p>";
 
 }
 
 } catch(error) {
 
-container.innerHTML =
-'<p class="empty">Could not load movies. Please try again.</p>';
-
 console.error(error);
+
+$("movieContainer").innerHTML =
+"<p>Unable to load movies.</p>";
 
 }
 
@@ -721,31 +976,40 @@ container.innerHTML = "";
 list.forEach(movie => {
 
 const card = document.createElement("div");
+
 card.className = "movie-card";
 
 const image = document.createElement("img");
+
 image.src = movie.poster || "";
+
 image.alt = movie.title || "Movie poster";
 
 const info = document.createElement("div");
+
 info.className = "movie-info";
 
 const title = document.createElement("h3");
+
 title.textContent = movie.title || "Untitled";
 
 const details = document.createElement("p");
+
 details.textContent =
 (movie.genre || "Movie") + " • " + (movie.year || "");
 
 const button = document.createElement("button");
+
 button.textContent = "▶ Watch Now";
 
 button.addEventListener("click", () => {
 
 if(!auth.currentUser) {
 
-alert("Please log in to watch movies.");
-$("account").scrollIntoView({behavior:"smooth"});
+alert("Please log in first.");
+
+$("accountMenu").classList.add("show");
+
 return;
 
 }
@@ -755,10 +1019,142 @@ playMovie(movie.video);
 });
 
 info.append(title, details, button);
+
 card.append(image, info);
+
 container.append(card);
 
 });
+
+}
+
+
+/* ADD MOVIES */
+
+$("movieForm").addEventListener("submit", async event => {
+
+event.preventDefault();
+
+if(!auth.currentUser || !isAdmin) {
+
+$("adminMessage").textContent =
+"Administrator access required.";
+
+return;
+
+}
+
+$("adminMessage").textContent = "Adding movie...";
+
+try {
+
+await addDoc(collection(db, "movies"), {
+
+title: $("movieTitle").value.trim(),
+
+description: $("movieDescription").value.trim(),
+
+poster: $("moviePoster").value.trim(),
+
+video: $("movieVideo").value.trim(),
+
+genre: $("movieGenre").value,
+
+year: Number($("movieYear").value),
+
+createdAt: serverTimestamp()
+
+});
+
+$("movieForm").reset();
+
+$("adminMessage").textContent =
+"Movie added successfully!";
+
+await loadMovies();
+
+await loadAdminMovies();
+
+} catch(error) {
+
+$("adminMessage").textContent = error.message;
+
+}
+
+});
+
+
+/* ADMIN MOVIE LIST */
+
+async function loadAdminMovies() {
+
+if(!isAdmin) return;
+
+const list = $("adminMovieList");
+
+list.innerHTML = "Loading...";
+
+try {
+
+const snapshot = await getDocs(
+collection(db, "movies")
+);
+
+list.innerHTML = "";
+
+snapshot.forEach(item => {
+
+const movie = item.data();
+
+const row = document.createElement("div");
+
+row.className = "admin-movie";
+
+const title = document.createElement("span");
+
+title.textContent = movie.title || "Untitled";
+
+const remove = document.createElement("button");
+
+remove.textContent = "Delete";
+
+remove.addEventListener("click", async () => {
+
+if(!confirm("Delete this movie?")) return;
+
+try {
+
+await deleteDoc(doc(db, "movies", item.id));
+
+await loadMovies();
+
+await loadAdminMovies();
+
+} catch(error) {
+
+alert(error.message);
+
+}
+
+});
+
+row.append(title, remove);
+
+list.append(row);
+
+});
+
+if(snapshot.empty) {
+
+list.textContent = "No movies have been added.";
+
+}
+
+} catch(error) {
+
+list.textContent = "Unable to load admin movie list.";
+
+}
 
 }
 
@@ -768,26 +1164,28 @@ container.append(card);
 function playMovie(url) {
 
 if(!url) {
-alert("This video is not available.");
+
+alert("Video is not available.");
+
 return;
+
 }
 
-const video = $("videoPlayer");
-
-video.src = url;
+$("videoPlayer").src = url;
 
 $("player").style.display = "flex";
 
-video.play().catch(() => {
-console.log("Press play to start the video.");
-});
+$("videoPlayer").play().catch(() => {});
 
 }
+
 
 $("closePlayer").addEventListener("click", () => {
 
 $("videoPlayer").pause();
+
 $("videoPlayer").src = "";
+
 $("player").style.display = "none";
 
 });
@@ -802,6 +1200,7 @@ const value = event.target.value.toLowerCase();
 displayMovies(movies.filter(movie =>
 
 (movie.title || "").toLowerCase().includes(value) ||
+
 (movie.genre || "").toLowerCase().includes(value)
 
 ));
@@ -823,11 +1222,14 @@ button.classList.add("active");
 const genre = button.dataset.genre;
 
 displayMovies(
+
 genre === "All"
 ? movies
 : movies.filter(movie =>
-(movie.genre || "").toLowerCase() === genre.toLowerCase()
+(movie.genre || "").toLowerCase() ===
+genre.toLowerCase()
 )
+
 );
 
 });
@@ -839,7 +1241,9 @@ genre === "All"
 
 window.goMovies = () => {
 
-$("movies").scrollIntoView({behavior:"smooth"});
+$("movies").scrollIntoView({
+behavior: "smooth"
+});
 
 };
 
