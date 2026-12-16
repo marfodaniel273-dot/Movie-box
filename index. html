@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SocialHub Movies</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090910;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    background: #15151f;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #ff3030;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: red;
+}
+
+.search {
+    background: #292936;
+    color: white;
+    border: none;
+    outline: none;
+    padding: 12px;
+    border-radius: 25px;
+    width: 220px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    padding: 100px 6%;
+    background:
+    linear-gradient(90deg, #090910, transparent),
+    linear-gradient(135deg, #501010, #151525);
+}
+
+.hero h1 {
+    font-size: 45px;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ddd;
+    max-width: 500px;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: #ff3030;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    gap: 12px;
+    padding: 25px 5%;
+    overflow-x: auto;
+}
+
+.categories button {
+    background: #242430;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.categories button.active,
+.categories button:hover {
+    background: #ff3030;
+}
+
+/* MOVIES */
+
+.section {
+    padding: 25px 5%;
+}
+
+.section h2 {
+    margin-bottom: 22px;
+}
+
+.movie-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(155px, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background: #191923;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+}
+
+.poster {
+    width: 100%;
+    height: 230px;
+    background: #292936;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 12px;
+}
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.movie-info p {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.movie-info button {
+    background: #ff3030;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 11px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DETAILS */
+
+.details {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.details-box {
+    background: #20202c;
+    max-width: 500px;
+    width: 100%;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.details-box img {
+    width: 130px;
+    height: 170px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.details-box h2 {
+    margin-bottom: 12px;
+}
+
+.details-box p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.details-box button {
+    background: #ff3030;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* VIDEO */
+
+.player {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.player video {
+    width: 95%;
+    max-width: 900px;
+}
+
+.close {
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #15151f;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    color: #aaa;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">SOCIALHUB MOVIES</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#movies">Movies</a>
+<a href="#latest">Latest</a>
+</nav>
+
+<input
+type="text"
+class="search"
+id="search"
+placeholder="Search movies..."
+>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<h1>Unlimited Stories. Endless Entertainment.</h1>
+
+<p>
+Discover exciting movies, explore different
+genres and enjoy films available to watch legally.
+</p>
+
+<button onclick="goToMovies()">
+Explore Movies
+</button>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<div class="categories">
+
+<button class="active" onclick="filterMovies('All',this)">All</button>
+
+<button onclick="filterMovies('Action',this)">Action</button>
+
+<button onclick="filterMovies('Comedy',this)">Comedy</button>
+
+<button onclick="filterMovies('Adventure',this)">Adventure</button>
+
+<button onclick="filterMovies('Romance',this)">Romance</button>
+
+<button onclick="filterMovies('Sci-Fi',this)">Sci-Fi</button>
+
+</div>
+
+
+<!-- MOVIES -->
+
+<section class="section" id="movies">
+
+<h2>🔥 Popular Movies</h2>
+
+<div class="movie-container" id="movieContainer"></div>
+
+</section>
+
+
+<section class="section" id="latest">
+
+<h2>🆕 Latest Movies</h2>
+
+<div class="movie-container" id="latestContainer"></div>
+
+</section>
+
+
+<!-- MOVIE DETAILS -->
+
+<div class="details" id="details">
+
+<div class="details-box">
+
+<img id="detailPoster" src="" alt="Movie poster">
+
+<h2 id="detailTitle"></h2>
+
+<p id="detailDescription"></p>
+
+<button id="watchButton">▶ Watch Now</button>
+
+<button id="downloadButton">⬇ Download</button>
+
+<button onclick="closeDetails()">Close</button>
+
+</div>
+
+</div>
+
+
+<!-- VIDEO PLAYER -->
+
+<div class="player" id="player">
+
+<button class="close" onclick="closePlayer()">✖ Close Video</button>
+
+<video id="videoPlayer" controls></video>
+
+</div>
+
+
+<footer>
+
+<h2>SOCIALHUB MOVIES</h2>
+
+<p>Watch. Discover. Enjoy.</p>
+
+<p>© 2026 SocialHub Movies</p>
+
+</footer>
+
+
+<script>
+
+/* MOVIE DATABASE */
+
+const movies = [
+
+{
+title: "Adventure World",
+genre: "Adventure",
+year: "2026",
+poster: "images/adventure.jpg",
+description: "An exciting adventure story.",
+video: "movies/adventure.mp4"
+},
+
+{
+title: "Action Heroes",
+genre: "Action",
+year: "2026",
+poster: "images/action.jpg",
+description: "An action-packed movie.",
+video: "movies/action.mp4"
+},
+
+{
+title: "Funny Moments",
+genre: "Comedy",
+year: "2026",
+poster: "images/comedy.jpg",
+description: "Enjoy a collection of funny moments.",
+video: "movies/comedy.mp4"
+},
+
+{
+title: "Love Story",
+genre: "Romance",
+year: "2026",
+poster: "images/romance.jpg",
+description: "A beautiful romantic story.",
+video: "movies/romance.mp4"
+},
+
+{
+title: "Space Journey",
+genre: "Sci-Fi",
+year: "2026",
+poster: "images/scifi.jpg",
+description: "Explore the mysteries of space.",
+video: "movies/scifi.mp4"
+}
+
+];
+
+
+/* DISPLAY MOVIES */
+
+function displayMovies(list, containerId) {
+
+const container =
+document.getElementById(containerId);
+
+container.innerHTML = "";
+
+list.forEach(movie => {
+
+const card = document.createElement("div");
+
+card.className = "movie-card";
+
+card.innerHTML = `
+
+<div class="poster">
+
+<img src="${movie.poster}"
+alt="${movie.title}"
+onerror="this.style.display='none'">
+
+</div>
+
+<div class="movie-info">
+
+<h3>${movie.title}</h3>
+
+<p>${movie.genre} | ${movie.year}</p>
+
+<button class="detailsButton">
+View Details
+</button>
+
+</div>
+
+`;
+
+card.querySelector(".detailsButton")
+.addEventListener("click", () => {
+showDetails(movie);
+});
+
+container.appendChild(card);
+
+});
+
+}
+
+
+/* MOVIE DETAILS */
+
+function showDetails(movie) {
+
+document.getElementById("detailPoster").src =
+movie.poster;
+
+document.getElementById("detailTitle")
+.textContent = movie.title;
+
+document.getElementById("detailDescription")
+.textContent =
+movie.description + " Genre: " +
+movie.genre + ". Release year: " + movie.year;
+
+document.getElementById("watchButton").onclick =
+() => playMovie(movie.video);
+
+document.getElementById("downloadButton").onclick =
+() => downloadMovie(movie.video);
+
+document.getElementById("details")
+.style.display = "flex";
+
+}
+
+
+function closeDetails() {
+
+document.getElementById("details")
+.style.display = "none";
+
+}
+
+
+/* WATCH MOVIE */
+
+function playMovie(file) {
+
+closeDetails();
+
+const player = document.getElementById("player");
+
+const video = document.getElementById("videoPlayer");
+
+video.src = file;
+
+player.style.display = "flex";
+
+video.play().catch(() => {
+alert("Video unavailable. Check the video file.");
+});
+
+}
+
+
+/* DOWNLOAD MOVIE */
+
+function downloadMovie(file) {
+
+const link = document.createElement("a");
+
+link.href = file;
+
+link.download = "";
+
+link.click();
+
+}
+
+
+/* CLOSE PLAYER */
+
+function closePlayer() {
+
+const video = document.getElementById("videoPlayer");
+
+video.pause();
+
+video.src = "";
+
+document.getElementById("player")
+.style.display = "none";
+
+}
+
+
+/* SEARCH */
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+const value = this.value.toLowerCase();
+
+const results = movies.filter(movie =>
+movie.title.toLowerCase().includes(value) ||
+movie.genre.toLowerCase().includes(value)
+);
+
+displayMovies(results, "movieContainer");
+
+});
+
+
+/* CATEGORY FILTER */
+
+function filterMovies(genre, button) {
+
+document.querySelectorAll(".categories button")
+.forEach(btn => btn.classList.remove("active"));
+
+button.classList.add("active");
+
+const results = genre === "All"
+? movies
+: movies.filter(movie => movie.genre === genre);
+
+displayMovies(results, "movieContainer");
+
+}
+
+
+/* SCROLL */
+
+function goToMovies() {
+
+document.getElementById("movies")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+
+/* LOAD MOVIES */
+
+displayMovies(movies, "movieContainer");
+
+displayMovies(
+movies.slice().reverse(),
+"latestContainer"
+);
+
+</script>
+
+</body>
+</html>
