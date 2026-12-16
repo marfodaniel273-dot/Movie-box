@@ -907,7 +907,7 @@ onAuthStateChanged(auth, async user => {
 
             if (isAdmin) {
 
-                $("adminMessage").textContent =
+                $("adminStatus").textContent =
                     "Administrator access confirmed!";
 
                 loadAdminMovies();
@@ -915,8 +915,7 @@ onAuthStateChanged(auth, async user => {
             } else {
 
                 $("adminStatus").textContent =
-                    "Admin document not found for your User UID.";
-
+    "Admin document not found. Your website UID is: " + user.uid;
             }
 
         } catch(error) {
