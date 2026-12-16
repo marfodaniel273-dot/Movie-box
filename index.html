@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>MovieBox Premium</title>
-
-<style>
+<title>MovieBox Premium</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -80,8 +76,6 @@ button:hover {
     background: #bd1717;
 }
 
-/* ACCOUNT DROPDOWN */
-
 .account-area {
     position: relative;
 }
@@ -146,8 +140,6 @@ button:hover {
     overflow-wrap: anywhere;
 }
 
-/* HERO */
-
 .hero {
     min-height: 440px;
     padding: 100px 7%;
@@ -180,8 +172,6 @@ button:hover {
     margin-bottom: 25px;
 }
 
-/* SECTIONS */
-
 .section {
     padding: 30px 5%;
 }
@@ -205,8 +195,6 @@ button:hover {
 .category-list button.active {
     background: #ed2929;
 }
-
-/* MOVIES */
 
 .movie-container {
     display: grid;
@@ -246,8 +234,6 @@ button:hover {
     width: 100%;
 }
 
-/* LOGIN FORM */
-
 .auth-box {
     display: none;
     padding: 20px 0;
@@ -278,8 +264,6 @@ button:hover {
     color: #ff5555;
     cursor: pointer;
 }
-
-/* ADMIN DASHBOARD */
 
 .admin {
     display: none;
@@ -333,8 +317,6 @@ button:hover {
     background: #a71919;
 }
 
-/* PLAYER */
-
 .player {
     display: none;
     position: fixed;
@@ -354,8 +336,6 @@ button:hover {
     max-height: 75vh;
 }
 
-/* FOOTER */
-
 footer {
     background: #111219;
     text-align: center;
@@ -370,7 +350,6 @@ footer h2 {
 }
 
 @media(max-width: 850px) {
-
     header {
         flex-wrap: wrap;
     }
@@ -382,11 +361,9 @@ footer h2 {
     .hero h1 {
         font-size: 38px;
     }
-
 }
 
 @media(max-width: 550px) {
-
     header {
         padding: 15px 4%;
     }
@@ -440,281 +417,163 @@ footer h2 {
     .section {
         padding: 25px 4%;
     }
-
 }
-</style>
-</head>
-
-<body>
-
-<header>
-
-<div class="logo">MOVIEBOX</div>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#movies">Movies</a>
-<a href="#categories">Categories</a>
+</style></head><body><header>
+    <div class="logo">MOVIEBOX</div><nav>
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#categories">Categories</a>
 </nav>
 
 <div class="header-right">
+    <input class="search" id="search" placeholder="Search movies...">
 
-<input
-class="search"
-id="search"
-placeholder="Search movies..."
->
+    <div class="account-area">
+        <button id="accountButton">Account ▾</button>
 
-<div class="account-area">
+        <div class="account-menu" id="accountMenu">
 
-<button id="accountButton">Account ▾</button>
+            <div id="loggedOut">
+                <div class="auth-box" id="authBox">
+                    <h3 id="formTitle">Welcome Back</h3>
 
-<div class="account-menu" id="accountMenu">
+                    <input id="name" placeholder="Full Name" style="display:none">
+                    <input id="email" type="email" placeholder="Email Address">
+                    <input id="password" type="password" placeholder="Password">
 
-<div id="loggedOut">
+                    <button id="showPassword" class="secondary">Show Password</button>
+                    <button id="submitAuth">Login</button>
+                    <button id="googleLogin" class="secondary">Continue with Google</button>
 
-<div class="auth-box" id="authBox">
+                    <p id="switchText">
+                        New to MovieBox?
+                        <a id="switchMode">Create Account</a>
+                    </p>
 
-<h3 id="formTitle">Welcome Back</h3>
+                    <p id="accountMessage"></p>
+                </div>
+            </div>
 
-<input id="name" placeholder="Full Name" style="display:none">
+            <div id="loggedIn" style="display:none">
+                <h3>My Account</h3>
+                <p id="profileName"></p>
+                <p id="profileEmail"></p>
+                <button id="logoutButton">Logout</button>
+            </div>
 
-<input id="email" type="email" placeholder="Email Address">
-
-<input id="password" type="password" placeholder="Password">
-
-<button id="showPassword" class="secondary">
-Show Password
-</button>
-
-<button id="submitAuth">Login</button>
-
-<button id="googleLogin" class="secondary">
-Continue with Google
-</button>
-
-<p id="switchText">
-New to MovieBox?
-<a id="switchMode">Create Account</a>
-</p>
-
-<p id="accountMessage"></p>
-
+        </div>
+    </div>
 </div>
 
+</header><section class="hero" id="home">
+    <div class="hero-content">
+        <div class="badge">PREMIUM ENTERTAINMENT</div>
+        <h1>Unlimited Entertainment</h1>
+        <p>
+            Discover amazing movies, explore exciting categories
+            and enjoy your favourite films in one place.
+        </p>
+        <button onclick="goMovies()">Explore Movies</button>
+    </div>
+</section><section class="section" id="categories">
+    <h2>Explore Categories</h2><div class="category-list">
+    <button class="active" data-genre="All">All</button>
+    <button data-genre="Action">Action</button>
+    <button data-genre="Comedy">Comedy</button>
+    <button data-genre="Adventure">Adventure</button>
+    <button data-genre="Romance">Romance</button>
+    <button data-genre="Sci-Fi">Sci-Fi</button>
+    <button data-genre="Drama">Drama</button>
 </div>
 
-<div id="loggedIn" style="display:none">
-
-<h3>My Account</h3>
-
-<p id="profileName"></p>
-<p id="profileEmail"></p>
-
-<button id="logoutButton">Logout</button>
-
+</section><section class="section" id="movies">
+    <h2>🔥 Popular Movies</h2><div class="movie-container" id="movieContainer">
+    <p>Loading movies...</p>
 </div>
 
-</div>
-
-</div>
-
-</div>
-
-</header>
-
-
-<!-- HOME -->
-
-<section class="hero" id="home">
-
-<div class="hero-content">
-
-<div class="badge">PREMIUM ENTERTAINMENT</div>
-
-<h1>Unlimited Entertainment</h1>
-
-<p>
-Discover amazing movies, explore exciting categories
-and enjoy your favourite films in one place.
-</p>
-
-<button onclick="goMovies()">Explore Movies</button>
-
-</div>
-
-</section>
-
-
-<!-- CATEGORIES -->
-
-<section class="section" id="categories">
-
-<h2>Explore Categories</h2>
-
-<div class="category-list">
-
-<button class="active" data-genre="All">All</button>
-<button data-genre="Action">Action</button>
-<button data-genre="Comedy">Comedy</button>
-<button data-genre="Adventure">Adventure</button>
-<button data-genre="Romance">Romance</button>
-<button data-genre="Sci-Fi">Sci-Fi</button>
-<button data-genre="Drama">Drama</button>
-
-</div>
-
-</section>
-
-
-<!-- MOVIES -->
-
-<section class="section" id="movies">
-
-<h2>🔥 Popular Movies</h2>
-
-<div class="movie-container" id="movieContainer">
-<p>Loading movies...</p>
-</div>
-
-</section>
-
-
-<!-- ADMIN DASHBOARD -->
-<p id="adminStatus" style="padding:15px; color:#ff7777;"></p>
-<section class="admin" id="adminDashboard">
-
-<h2>⚙ MovieBox Admin Dashboard</h2>
-
-<p>Manage your authorised movie catalogue here.</p>
-
-<h3>Add a Movie</h3>
+</section><p id="adminStatus" style="padding:15px; color:#ff7777;"></p><section class="admin" id="adminDashboard">
+    <h2>⚙ MovieBox Admin Dashboard</h2>
+    <p>Manage your authorised movie catalogue here.</p><h3>Add a Movie</h3>
 
 <form id="movieForm">
+    <input id="movieTitle" placeholder="Movie title" required>
 
-<input id="movieTitle"
-placeholder="Movie title"
-required>
+    <textarea id="movieDescription"
+        placeholder="Movie description" required></textarea>
 
-<textarea id="movieDescription"
-placeholder="Movie description"
-required></textarea>
+    <input id="moviePoster" type="url"
+        placeholder="Movie poster image URL" required>
 
-<input id="moviePoster"
-type="url"
-placeholder="Movie poster image URL"
-required>
+    <input id="movieVideo" type="url"
+        placeholder="Authorised video URL" required>
 
-<input id="movieVideo"
-type="url"
-placeholder="Authorised video URL"
-required>
+    <select id="movieGenre" required>
+        <option value="">Select Category</option>
+        <option>Action</option>
+        <option>Comedy</option>
+        <option>Adventure</option>
+        <option>Romance</option>
+        <option>Sci-Fi</option>
+        <option>Drama</option>
+    </select>
 
-<select id="movieGenre" required>
+    <input id="movieYear" type="number"
+        placeholder="Release year" min="1888" max="2100" required>
 
-<option value="">Select Category</option>
-<option>Action</option>
-<option>Comedy</option>
-<option>Adventure</option>
-<option>Romance</option>
-<option>Sci-Fi</option>
-<option>Drama</option>
-
-</select>
-
-<input id="movieYear"
-type="number"
-placeholder="Release year"
-min="1888"
-max="2100"
-required>
-
-<button type="submit">Add Movie</button>
-
-<p id="adminMessage"></p>
-
+    <button type="submit">Add Movie</button>
+    <p id="adminMessage"></p>
 </form>
 
 <h3>Manage Movies</h3>
-
 <div id="adminMovieList"></div>
 
-</section>
-
-
-<!-- VIDEO PLAYER -->
-
-<div class="player" id="player">
-
-<button id="closePlayer">✕ Close Player</button>
-
-<video id="videoPlayer" controls playsinline></video>
-
-</div>
-
-
-<footer>
-
-<h2>MOVIEBOX</h2>
-
-<p>Discover. Watch. Enjoy.</p>
-
-<p>© 2026 MovieBox</p>
-
-</footer>
-
-
-<script type="module">
+</section><div class="player" id="player">
+    <button id="closePlayer">✕ Close Player</button>
+    <video id="videoPlayer" controls playsinline></video>
+</div><footer>
+    <h2>MOVIEBOX</h2>
+    <p>Discover. Watch. Enjoy.</p>
+    <p>© 2026 MovieBox</p>
+</footer><script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-GoogleAuthProvider,
-signInWithPopup,
-signOut,
-onAuthStateChanged,
-updateProfile
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged,
+    updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-getDocs,
-getDoc,
-doc,
-addDoc,
-deleteDoc,
-serverTimestamp
+    getFirestore,
+    collection,
+    getDocs,
+    getDoc,
+    doc,
+    addDoc,
+    deleteDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
 const firebaseConfig = {
-
-apiKey: "AIzaSyCojhflfjp7QtERCPFrvIsHQCniqkQGhkE",
-
-authDomain: "movie-box-ae854.firebaseapp.com",
-
-projectId: "movie-box-ae854",
-
-storageBucket: "movie-box-ae854.firebasestorage.app",
-
-messagingSenderId: "453914268420",
-
-appId: "1:453914268420:web:aaf69b7bd2d726733ef651"
-
+    apiKey: "AIzaSyCojhflfjp7QtERCPFrvIsHQCniqkQGhkE",
+    authDomain: "movie-box-ae854.firebaseapp.com",
+    projectId: "movie-box-ae854",
+    storageBucket: "movie-box-ae854.firebasestorage.app",
+    messagingSenderId: "453914268420",
+    appId: "1:453914268420:web:aaf69b7bd2d726733ef651"
 };
 
-
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
-
 const db = getFirestore(app);
-
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
@@ -727,148 +586,134 @@ let isAdmin = false;
 /* ACCOUNT DROPDOWN */
 
 $("accountButton").addEventListener("click", () => {
-
-$("accountMenu").classList.toggle("show");
-
+    $("accountMenu").classList.toggle("show");
 });
-
 
 document.addEventListener("click", event => {
-
-if(!event.target.closest(".account-area")) {
-
-$("accountMenu").classList.remove("show");
-
-}
-
+    if (!event.target.closest(".account-area")) {
+        $("accountMenu").classList.remove("show");
+    }
 });
 
 
-/* LOGIN / REGISTER SWITCH */
+/* LOGIN AND REGISTER SWITCH */
 
 function updateAuthForm() {
+    $("formTitle").textContent =
+        registerMode ? "Create Account" : "Welcome Back";
 
-$("formTitle").textContent =
-registerMode ? "Create Account" : "Welcome Back";
+    $("submitAuth").textContent =
+        registerMode ? "Register" : "Login";
 
-$("submitAuth").textContent =
-registerMode ? "Register" : "Login";
+    $("name").style.display =
+        registerMode ? "block" : "none";
 
-$("name").style.display =
-registerMode ? "block" : "none";
+    $("switchText").innerHTML = registerMode
+        ? 'Already have an account? <a id="switchMode">Login</a>'
+        : 'New to MovieBox? <a id="switchMode">Create Account</a>';
 
-$("switchText").innerHTML =
-registerMode
-? 'Already have an account? <a id="switchMode">Login</a>'
-: 'New to MovieBox? <a id="switchMode">Create Account</a>';
-
-$("switchMode").addEventListener("click", () => {
-
-registerMode = !registerMode;
-
-updateAuthForm();
-
-});
-
+    $("switchMode").addEventListener("click", () => {
+        registerMode = !registerMode;
+        updateAuthForm();
+    });
 }
 
 $("switchMode").addEventListener("click", () => {
-
-registerMode = !registerMode;
-
-updateAuthForm();
-
+    registerMode = !registerMode;
+    updateAuthForm();
 });
 
 
 /* PASSWORD VISIBILITY */
 
 $("showPassword").addEventListener("click", () => {
+    const input = $("password");
 
-const input = $("password");
+    input.type = input.type === "password" ? "text" : "password";
 
-input.type =
-input.type === "password" ? "text" : "password";
-
-$("showPassword").textContent =
-input.type === "password"
-? "Show Password"
-: "Hide Password";
-
+    $("showPassword").textContent =
+        input.type === "password" ? "Show Password" : "Hide Password";
 });
 
 
 /* EMAIL LOGIN AND REGISTRATION */
 
 $("submitAuth").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const name = $("name").value.trim();
 
-const email = $("email").value.trim();
+    $("accountMessage").textContent = "Please wait...";
 
-const password = $("password").value;
+    try {
+        if (registerMode) {
+            if (!name) {
+                throw new Error("Enter your full name.");
+            }
 
-const name = $("name").value.trim();
+            const result = await createUserWithEmailAndPassword(
+                auth, email, password
+            );
 
-$("accountMessage").textContent = "Please wait...";
+            await updateProfile(result.user, {
+                displayName: name
+            });
 
-try {
+        } else {
+            await signInWithEmailAndPassword(auth, email, password);
+        }
 
-if(registerMode) {
+        $("accountMessage").textContent = "Successful!";
 
-if(!name) {
-throw new Error("Enter your full name.");
-}
-
-const result = await createUserWithEmailAndPassword(
-auth, email, password
-);
-
-await updateProfile(result.user, {
-displayName: name
-});
-
-} else {
-
-await signInWithEmailAndPassword(
-auth, email, password
-);
-
-}
-
-$("accountMessage").textContent = "Successful!";
-
-} catch(error) {
-
-$("accountMessage").textContent = error.message;
-
-}
-
+    } catch (error) {
+        $("accountMessage").textContent = error.message;
+    }
 });
 
 
 /* GOOGLE LOGIN */
 
 $("googleLogin").addEventListener("click", async () => {
-
-try {
-
-await signInWithPopup(auth, provider);
-
-} catch(error) {
-
-$("accountMessage").textContent = error.message;
-
-}
-
+    try {
+        await signInWithPopup(auth, provider);
+    } catch (error) {
+        $("accountMessage").textContent = error.message;
+    }
 });
 
 
 /* LOGOUT */
 
 $("logoutButton").addEventListener("click", async () => {
-
-await signOut(auth);
-
+    await signOut(auth);
 });
+
+
+/* LOAD MOVIES FROM FIRESTORE */
+
+async function loadMovies() {
+    try {
+        const snapshot = await getDocs(collection(db, "movies"));
+
+        movies = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        displayMovies(movies);
+
+        if (movies.length === 0) {
+            $("movieContainer").innerHTML =
+                "<p>No movies available yet.</p>";
+        }
+
+    } catch (error) {
+        console.error("Loading movies error:", error);
+
+        $("movieContainer").innerHTML =
+            "<p>Unable to load movies: " + error.message + "</p>";
+    }
+}
 
 
 /* AUTHENTICATION AND ADMIN CHECK */
@@ -876,7 +721,6 @@ await signOut(auth);
 onAuthStateChanged(auth, async user => {
 
     if (user) {
-
         $("loggedOut").style.display = "none";
         $("loggedIn").style.display = "block";
 
@@ -886,306 +730,232 @@ onAuthStateChanged(auth, async user => {
         $("profileEmail").textContent =
             "Email: " + user.email;
 
-        $("adminStatus").textContent = "Checking administrator access...";
+        $("adminStatus").textContent =
+            "Checking administrator access...";
 
         try {
-
             console.log("Current User UID:", user.uid);
-            $("adminStatus").textContent =
-    "Your signed-in UID: " + user.uid;
 
             const adminDoc = await getDoc(
                 doc(db, "admins", user.uid)
             );
-            console.log("Admin document data:", adminDoc.data());
-console.log("Admin document exists:", adminDoc.exists());
 
+            console.log("Admin document data:", adminDoc.data());
             console.log("Admin document exists:", adminDoc.exists());
 
-            isAdmin = adminDoc.exists();
+            isAdmin = adminDoc.exists() &&
+                adminDoc.data().role === "admin";
 
             $("adminDashboard").style.display =
                 isAdmin ? "block" : "none";
 
             if (isAdmin) {
-
                 $("adminStatus").textContent =
                     "Administrator access confirmed!";
 
-                loadAdminMovies();
+                $("adminMessage").textContent =
+                    "Welcome, Administrator!";
+
+                await loadAdminMovies();
 
             } else {
-
                 $("adminStatus").textContent =
-    "Admin document not found. Your website UID is: " + user.uid;
+                    "Admin access not confirmed. Check your Firestore admins document and role.";
             }
 
-        } catch(error) {
-
+        } catch (error) {
             isAdmin = false;
-
             $("adminDashboard").style.display = "none";
 
             $("adminStatus").textContent =
                 "Admin check failed: " + error.message;
 
             console.error("Admin check error:", error);
-
         }
 
     } else {
-
         $("loggedOut").style.display = "block";
         $("authBox").style.display = "block";
         $("loggedIn").style.display = "none";
         $("adminDashboard").style.display = "none";
 
+        $("adminStatus").textContent = "";
+
         isAdmin = false;
-
     }
-
 });
+
 
 /* DISPLAY MOVIES */
 
 function displayMovies(list) {
+    const container = $("movieContainer");
 
-const container = $("movieContainer");
+    container.innerHTML = "";
 
-container.innerHTML = "";
+    list.forEach(movie => {
+        const card = document.createElement("div");
+        card.className = "movie-card";
 
-list.forEach(movie => {
+        const image = document.createElement("img");
+        image.src = movie.poster || "";
+        image.alt = movie.title || "Movie poster";
 
-const card = document.createElement("div");
+        const info = document.createElement("div");
+        info.className = "movie-info";
 
-card.className = "movie-card";
+        const title = document.createElement("h3");
+        title.textContent = movie.title || "Untitled";
 
-const image = document.createElement("img");
+        const details = document.createElement("p");
+        details.textContent =
+            (movie.genre || "Movie") + " • " + (movie.year || "");
 
-image.src = movie.poster || "";
+        const button = document.createElement("button");
+        button.textContent = "▶ Watch Now";
 
-image.alt = movie.title || "Movie poster";
+        button.addEventListener("click", () => {
+            if (!auth.currentUser) {
+                alert("Please log in first.");
+                $("accountMenu").classList.add("show");
+                return;
+            }
 
-const info = document.createElement("div");
+            playMovie(movie.video);
+        });
 
-info.className = "movie-info";
-
-const title = document.createElement("h3");
-
-title.textContent = movie.title || "Untitled";
-
-const details = document.createElement("p");
-
-details.textContent =
-(movie.genre || "Movie") + " • " + (movie.year || "");
-
-const button = document.createElement("button");
-
-button.textContent = "▶ Watch Now";
-
-button.addEventListener("click", () => {
-
-if(!auth.currentUser) {
-
-alert("Please log in first.");
-
-$("accountMenu").classList.add("show");
-
-return;
-
-}
-
-playMovie(movie.video);
-
-});
-
-info.append(title, details, button);
-
-card.append(image, info);
-
-container.append(card);
-
-});
-
+        info.append(title, details, button);
+        card.append(image, info);
+        container.append(card);
+    });
 }
 
 
 /* ADD MOVIES */
 
 $("movieForm").addEventListener("submit", async event => {
+    event.preventDefault();
 
-event.preventDefault();
+    if (!auth.currentUser || !isAdmin) {
+        $("adminMessage").textContent =
+            "Administrator access required.";
+        return;
+    }
 
-if(!auth.currentUser || !isAdmin) {
+    $("adminMessage").textContent = "Adding movie...";
 
-$("adminMessage").textContent =
-"Administrator access required.";
+    try {
+        await addDoc(collection(db, "movies"), {
+            title: $("movieTitle").value.trim(),
+            description: $("movieDescription").value.trim(),
+            poster: $("moviePoster").value.trim(),
+            video: $("movieVideo").value.trim(),
+            genre: $("movieGenre").value,
+            year: Number($("movieYear").value),
+            createdAt: serverTimestamp()
+        });
 
-return;
+        $("movieForm").reset();
 
-}
+        $("adminMessage").textContent =
+            "Movie added successfully!";
 
-$("adminMessage").textContent = "Adding movie...";
+        await loadMovies();
+        await loadAdminMovies();
 
-try {
-
-await addDoc(collection(db, "movies"), {
-
-title: $("movieTitle").value.trim(),
-
-description: $("movieDescription").value.trim(),
-
-poster: $("moviePoster").value.trim(),
-
-video: $("movieVideo").value.trim(),
-
-genre: $("movieGenre").value,
-
-year: Number($("movieYear").value),
-
-createdAt: serverTimestamp()
-
-});
-
-$("movieForm").reset();
-
-$("adminMessage").textContent =
-"Movie added successfully!";
-
-await loadMovies();
-
-await loadAdminMovies();
-
-} catch(error) {
-
-$("adminMessage").textContent = error.message;
-
-}
-
+    } catch (error) {
+        $("adminMessage").textContent = error.message;
+        console.error("Add movie error:", error);
+    }
 });
 
 
 /* ADMIN MOVIE LIST */
 
 async function loadAdminMovies() {
+    if (!isAdmin) return;
 
-if(!isAdmin) return;
+    const list = $("adminMovieList");
+    list.innerHTML = "Loading...";
 
-const list = $("adminMovieList");
+    try {
+        const snapshot = await getDocs(collection(db, "movies"));
 
-list.innerHTML = "Loading...";
+        list.innerHTML = "";
 
-try {
+        snapshot.forEach(item => {
+            const movie = item.data();
 
-const snapshot = await getDocs(
-collection(db, "movies")
-);
+            const row = document.createElement("div");
+            row.className = "admin-movie";
 
-list.innerHTML = "";
+            const title = document.createElement("span");
+            title.textContent = movie.title || "Untitled";
 
-snapshot.forEach(item => {
+            const remove = document.createElement("button");
+            remove.textContent = "Delete";
 
-const movie = item.data();
+            remove.addEventListener("click", async () => {
+                if (!confirm("Delete this movie?")) return;
 
-const row = document.createElement("div");
+                try {
+                    await deleteDoc(doc(db, "movies", item.id));
 
-row.className = "admin-movie";
+                    await loadMovies();
+                    await loadAdminMovies();
 
-const title = document.createElement("span");
+                } catch (error) {
+                    alert(error.message);
+                }
+            });
 
-title.textContent = movie.title || "Untitled";
+            row.append(title, remove);
+            list.append(row);
+        });
 
-const remove = document.createElement("button");
+        if (snapshot.empty) {
+            list.textContent = "No movies have been added.";
+        }
 
-remove.textContent = "Delete";
-
-remove.addEventListener("click", async () => {
-
-if(!confirm("Delete this movie?")) return;
-
-try {
-
-await deleteDoc(doc(db, "movies", item.id));
-
-await loadMovies();
-
-await loadAdminMovies();
-
-} catch(error) {
-
-alert(error.message);
-
-}
-
-});
-
-row.append(title, remove);
-
-list.append(row);
-
-});
-
-if(snapshot.empty) {
-
-list.textContent = "No movies have been added.";
-
-}
-
-} catch(error) {
-
-list.textContent = "Unable to load admin movie list.";
-
-}
-
+    } catch (error) {
+        console.error("Admin movie list error:", error);
+        list.textContent = "Unable to load admin movie list: " + error.message;
+    }
 }
 
 
 /* VIDEO PLAYER */
 
 function playMovie(url) {
+    if (!url) {
+        alert("Video is not available.");
+        return;
+    }
 
-if(!url) {
+    $("videoPlayer").src = url;
+    $("player").style.display = "flex";
 
-alert("Video is not available.");
-
-return;
-
+    $("videoPlayer").play().catch(error => {
+        console.log("Video playback issue:", error);
+    });
 }
-
-$("videoPlayer").src = url;
-
-$("player").style.display = "flex";
-
-$("videoPlayer").play().catch(() => {});
-
-}
-
 
 $("closePlayer").addEventListener("click", () => {
-
-$("videoPlayer").pause();
-
-$("videoPlayer").src = "";
-
-$("player").style.display = "none";
-
+    $("videoPlayer").pause();
+    $("videoPlayer").src = "";
+    $("player").style.display = "none";
 });
 
 
 /* SEARCH */
 
 $("search").addEventListener("input", event => {
+    const value = event.target.value.toLowerCase();
 
-const value = event.target.value.toLowerCase();
-
-displayMovies(movies.filter(movie =>
-
-(movie.title || "").toLowerCase().includes(value) ||
-
-(movie.genre || "").toLowerCase().includes(value)
-
-));
-
+    displayMovies(movies.filter(movie =>
+        (movie.title || "").toLowerCase().includes(value) ||
+        (movie.genre || "").toLowerCase().includes(value)
+    ));
 });
 
 
@@ -1193,47 +963,39 @@ displayMovies(movies.filter(movie =>
 
 document.querySelectorAll("[data-genre]").forEach(button => {
 
-button.addEventListener("click", () => {
+    button.addEventListener("click", () => {
 
-document.querySelectorAll("[data-genre]")
-.forEach(item => item.classList.remove("active"));
+        document.querySelectorAll("[data-genre]")
+            .forEach(item => item.classList.remove("active"));
 
-button.classList.add("active");
+        button.classList.add("active");
 
-const genre = button.dataset.genre;
+        const genre = button.dataset.genre;
 
-displayMovies(
-
-genre === "All"
-? movies
-: movies.filter(movie =>
-(movie.genre || "").toLowerCase() ===
-genre.toLowerCase()
-)
-
-);
-
-});
-
+        displayMovies(
+            genre === "All"
+                ? movies
+                : movies.filter(movie =>
+                    (movie.genre || "").toLowerCase() ===
+                    genre.toLowerCase()
+                )
+        );
+    });
 });
 
 
 /* SCROLL */
 
 window.goMovies = () => {
-
-$("movies").scrollIntoView({
-behavior: "smooth"
-});
-
+    $("movies").scrollIntoView({
+        behavior: "smooth"
+    });
 };
 
 
-/* START */
+/* START WEBSITE */
 
 loadMovies();
 
-</script>
-
-</body>
+</script></body>
 </html>
