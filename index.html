@@ -613,7 +613,71 @@ footer h2 {
     font-weight: bold;
     margin: 10px 0;
     letter-spacing: 1px;
-}</style>
+}
+
+/* MOVIE DETAILS */
+
+.movie-details {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.details-content {
+    background: #191922;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: white;
+}
+
+.details-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.details-content h2 {
+    color: #ff3038;
+    margin: 15px 0;
+}
+
+.details-content p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.close-details {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 15px;
+    background: #ed2028;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+#detailsWatchButton {
+    width: 100%;
+    padding: 14px;
+    background: #ed2028;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+</style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
     <a href="#home">Home</a>
@@ -733,7 +797,34 @@ footer h2 {
 <h3>Manage Movies</h3>
 <div id="adminMovieList"></div>
 
-</section><div class="player" id="player">
+</section>
+   <!-- MOVIE DETAILS WINDOW -->
+<div id="movieDetails" class="movie-details">
+
+    <div class="details-content">
+
+        <button id="closeDetails" class="close-details">
+            ✕ Close
+        </button>
+
+        <img id="detailsPoster" src="" alt="Movie poster">
+
+        <h2 id="detailsTitle"></h2>
+
+        <p id="detailsGenre"></p>
+
+        <p id="detailsRating"></p>
+
+        <p id="detailsDescription"></p>
+
+        <button id="detailsWatchButton">
+            ▶ Watch Now
+        </button>
+
+    </div>
+
+</div>
+   <div class="player" id="player">
     <button id="closePlayer">✕ Close Player</button>
 
     <video id="videoPlayer" controls playsinline></video>
@@ -1056,14 +1147,62 @@ function displayMovies(list) {
             playMovie(movie.video);
         });
 
-        info.append(title, details, ratingBox, button);
+        const detailsButton = document.createElement("button");
+
+detailsButton.textContent = "View Details";
+
+detailsButton.addEventListener("click", () => {
+    openMovieDetails(movie);
+});
+
+info.append(title, details, ratingBox, detailsButton, button);
 
         card.append(image, info);
 
         container.append(card);
     });
 }
+/* OPEN MOVIE DETAILS */
 
+let selectedMovie = null;
+
+function openMovieDetails(movie) {
+    selectedMovie = movie;
+
+    $("detailsPoster").src = movie.poster || "";
+    $("detailsTitle").textContent = movie.title || "Untitled";
+    $("detailsGenre").textContent =
+        (movie.genre || "Movie") + " • " + (movie.year || "");
+
+    const rating = Number(movie.rating);
+
+    $("detailsRating").textContent =
+        Number.isFinite(rating) && movie.rating !== null
+        ? "⭐ " + rating.toFixed(1) + "/5"
+        : "Not rated";
+
+    $("detailsDescription").textContent =
+        movie.description || "No description available.";
+
+    $("movieDetails").style.display = "flex";
+}
+
+$("closeDetails").addEventListener("click", () => {
+    $("movieDetails").style.display = "none";
+});
+
+$("detailsWatchButton").addEventListener("click", () => {
+    if (!selectedMovie) return;
+
+    if (!auth.currentUser) {
+        alert("Please log in first.");
+        $("accountMenu").classList.add("show");
+        return;
+    }
+
+    $("movieDetails").style.display = "none";
+    playMovie(selectedMovie.video);
+});
 /* ADD MOVIES */
 
 $("movieForm").addEventListener("submit", async event => {
