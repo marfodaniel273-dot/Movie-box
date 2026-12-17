@@ -677,6 +677,97 @@ footer h2 {
     border-radius: 8px;
     font-weight: bold;
 }
+   /* CINEMATIC DETAILS UPGRADE */
+
+.movie-details {
+    backdrop-filter: blur(10px);
+    animation: detailsFadeIn 0.35s ease;
+}
+
+.details-content {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #242431,
+        #111116
+    );
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    animation: detailsSlideUp 0.4s ease;
+}
+
+.details-content img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: 320px;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+.details-content h2 {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.details-content p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+#detailsWatchButton {
+    background: linear-gradient(90deg, #ed2028, #ff4b2b);
+    font-size: 16px;
+    padding: 16px;
+    transition: 0.3s ease;
+}
+
+#detailsWatchButton:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(237,32,40,0.35);
+}
+
+.close-details {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.close-details:hover {
+    background: #b90009;
+}
+
+@keyframes detailsFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes detailsSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .details-content {
+        padding: 16px;
+    }
+
+    .details-content img {
+        height: 260px;
+        max-width: 190px;
+    }
+
+    .details-content h2 {
+        font-size: 21px;
+    }
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
