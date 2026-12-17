@@ -604,6 +604,15 @@ footer h2 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
+}
+/* MOVIE RATINGS */
+
+.movie-rating {
+    color: #ffc107;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px 0;
+    letter-spacing: 1px;
 }</style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
@@ -991,20 +1000,39 @@ function displayMovies(list) {
         const card = document.createElement("div");
         card.className = "movie-card";
 
+        // MOVIE POSTER
         const image = document.createElement("img");
         image.src = movie.poster || "";
         image.alt = movie.title || "Movie poster";
 
+        // MOVIE INFORMATION
         const info = document.createElement("div");
         info.className = "movie-info";
 
         const title = document.createElement("h3");
         title.textContent = movie.title || "Untitled";
 
+        // GENRE AND YEAR
         const details = document.createElement("p");
         details.textContent =
-            (movie.genre || "Movie") + " • " + (movie.year || "");
+            (movie.genre || "Movie") + " • " + (movie.year || "Year unknown");
 
+        // MOVIE RATING
+        const ratingBox = document.createElement("div");
+        ratingBox.className = "movie-rating";
+
+        const rating = Number(movie.rating);
+
+        if (Number.isFinite(rating) && rating >= 0 && rating <= 5) {
+            const stars = "★".repeat(Math.round(rating)) +
+                          "☆".repeat(5 - Math.round(rating));
+
+            ratingBox.textContent = stars + " " + rating.toFixed(1) + "/5";
+        } else {
+            ratingBox.textContent = "☆☆☆☆☆ Not rated";
+        }
+
+        // WATCH BUTTON
         const button = document.createElement("button");
         button.textContent = "▶ Watch Now";
 
@@ -1018,8 +1046,10 @@ function displayMovies(list) {
             playMovie(movie.video);
         });
 
-        info.append(title, details, button);
+        info.append(title, details, ratingBox, button);
+
         card.append(image, info);
+
         container.append(card);
     });
 }
