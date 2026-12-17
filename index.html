@@ -316,24 +316,35 @@ button:hover {
 .admin-movie button {
     background: #a71919;
 }
-
 .player {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: black;
+    background:
+        radial-gradient(circle at top, #351010, #08090d 65%);
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 25px;
     padding: 20px;
+}
+
+#youtubePlayer {
+    width: 95%;
+    max-width: 1000px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 2px solid #292a35;
+    border-radius: 12px;
+    background: black;
 }
 
 .player video {
     width: 95%;
     max-width: 1000px;
     max-height: 75vh;
+    border-radius: 12px;
 }
 
 footer {
@@ -533,11 +544,10 @@ footer h2 {
     <video id="videoPlayer" controls playsinline></video>
 
     <iframe
-        id="youtubePlayer"
-        style="display:none; width:95%; max-width:1000px; height:75vh;"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
+    id="youtubePlayer"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+</iframe>
 </div><footer>
     <h2>MOVIEBOX</h2>
     <p>Discover. Watch. Enjoy.</p>
