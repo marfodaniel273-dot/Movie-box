@@ -786,6 +786,48 @@ footer h2 {
 .no-results p {
     font-size: 15px;
 }
+  /* MOVIE RECOMMENDATIONS */
+
+.recommendations-section {
+    margin-top: 25px;
+}
+
+.recommendations-section h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.recommendation-card {
+    background: #252530;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+}
+
+.recommendation-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0;
+    margin: 0;
+}
+
+.recommendation-card p {
+    padding: 10px;
+    font-size: 13px;
+    color: white;
+} 
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
@@ -925,6 +967,10 @@ footer h2 {
         <p id="detailsRating"></p>
 
         <p id="detailsDescription"></p>
+       <div class="recommendations-section">
+    <h3>🎬 You May Also Like</h3>
+    <div id="recommendations" class="recommendations"></div>
+       </div>
 
         <button id="detailsWatchButton">
             ▶ Watch Now
@@ -1292,6 +1338,41 @@ function openMovieDetails(movie) {
 
     $("detailsDescription").textContent =
         movie.description || "No description available.";
+   // FIND SIMILAR MOVIES
+const recommendations = $("recommendations");
+recommendations.innerHTML = "";
+
+const similarMovies = movies.filter(item =>
+    item.genre &&
+    movie.genre &&
+    item.genre.toLowerCase() === movie.genre.toLowerCase() &&
+    item.title !== movie.title
+);
+
+if (similarMovies.length === 0) {
+    recommendations.textContent =
+        "No similar movies available yet.";
+} else {
+    similarMovies.slice(0, 4).forEach(item => {
+        const recommendation = document.createElement("div");
+        recommendation.className = "recommendation-card";
+
+        const poster = document.createElement("img");
+        poster.src = item.poster || "";
+        poster.alt = item.title || "Movie poster";
+
+        const title = document.createElement("p");
+        title.textContent = item.title || "Untitled";
+
+        recommendation.append(poster, title);
+
+        recommendation.addEventListener("click", () => {
+            openMovieDetails(item);
+        });
+
+        recommendations.append(recommendation);
+    });
+}
 
     $("movieDetails").style.display = "flex";
 }
