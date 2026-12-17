@@ -715,6 +715,16 @@ footer h2 {
 
     <input id="movieYear" type="number"
         placeholder="Release year" min="1888" max="2100" required>
+   <label for="movieRating">Movie Rating (0–5)</label>
+
+<input
+    type="number"
+    id="movieRating"
+    min="0"
+    max="5"
+    step="0.1"
+    placeholder="Example: 4.5"
+>
 
     <button type="submit">Add Movie</button>
     <p id="adminMessage"></p>
@@ -1054,7 +1064,6 @@ function displayMovies(list) {
     });
 }
 
-
 /* ADD MOVIES */
 
 $("movieForm").addEventListener("submit", async event => {
@@ -1063,6 +1072,17 @@ $("movieForm").addEventListener("submit", async event => {
     if (!auth.currentUser || !isAdmin) {
         $("adminMessage").textContent =
             "Administrator access required.";
+        return;
+    }
+
+    const rating = Number($("movieRating").value);
+
+    if (
+        $("movieRating").value.trim() !== "" &&
+        (!Number.isFinite(rating) || rating < 0 || rating > 5)
+    ) {
+        $("adminMessage").textContent =
+            "Rating must be between 0 and 5.";
         return;
     }
 
@@ -1076,6 +1096,9 @@ $("movieForm").addEventListener("submit", async event => {
             video: $("movieVideo").value.trim(),
             genre: $("movieGenre").value,
             year: Number($("movieYear").value),
+            rating: $("movieRating").value.trim() === ""
+                ? null
+                : rating,
             createdAt: serverTimestamp()
         });
 
@@ -1092,7 +1115,6 @@ $("movieForm").addEventListener("submit", async event => {
         console.error("Add movie error:", error);
     }
 });
-
 
 /* ADMIN MOVIE LIST */
 
