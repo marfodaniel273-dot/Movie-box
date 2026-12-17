@@ -834,6 +834,7 @@ footer h2 {
     <a href="#home">Home</a>
     <a href="#movies">Movies</a>
     <a href="#categories">Categories</a>
+       <button id="watchlistTab">❤️ Watchlist</button>
 </nav>
 
 <div class="header-right">
@@ -901,7 +902,11 @@ footer h2 {
     <h2>🔥 Popular Movies</h2><div class="movie-container" id="movieContainer">
     <p>Loading movies...</p>
 </div>
-
+<section id="watchlistSection" style="display:none;">
+    <h2>❤️ My Watchlist</h2>
+   <button id="backToMovies">← Back to Movies</button>
+    <div id="watchlistContainer" class="movie-container"></div>
+</section>
 </section><p id="adminStatus" style="padding:15px; color:#ff7777;"></p><section class="admin" id="adminDashboard">
     <h2>⚙ MovieBox Admin Dashboard</h2>
     <p>Manage your authorised movie catalogue here.</p><h3>Add a Movie</h3>
@@ -1016,6 +1021,7 @@ import {
     getDoc,
     doc,
     addDoc,
+    setDoc,
     deleteDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1173,7 +1179,95 @@ async function loadMovies() {
             "<p>Unable to load movies: " + error.message + "</p>";
     }
 }
+   /* LOAD USER WATCHLIST */
+  
+async function loadWatchlist() {
+    if (!auth.currentUser) {
+        alert("Please log in first.");
+        return;
+    }
 
+    const container = $("watchlistContainer");
+    container.innerHTML = "<p>Loading watchlist...</p>";
+
+    try {
+        const watchlistRef = collection(
+            db,
+            "users",
+            auth.currentUser.uid,
+            "watchlist"
+        );
+
+        const snapshot = await getDocs(watchlistRef);
+
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.innerHTML =
+                "<p>Your watchlist is empty.</p>";
+            return;
+        }
+
+        snapshot.forEach(item => {
+            const movie = item.data();
+
+            const card = document.createElement("div");
+            card.className = "movie-card";
+
+            const image = document.createElement("img");
+            image.src = movie.poster || "";
+            image.alt = movie.title || "Movie poster";
+
+            const title = document.createElement("h3");
+            title.textContent = movie.title || "Untitled";
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "Remove from Watchlist";
+
+            removeButton.addEventListener("click", async () => {
+    try {
+        await deleteDoc(item.ref);
+        await loadWatchlist();
+    } catch (error) {
+        console.error(error);
+        alert("Unable to remove movie: " + error.message);
+    }
+});
+
+            card.append(image, title, removeButton);
+            container.append(card);
+        });
+
+    } catch (error) {
+        console.error(error);
+        container.innerHTML =
+            "<p>Unable to load watchlist.</p>";
+    }
+   }
+   /* WATCHLIST NAVIGATION */
+
+$("watchlistTab").addEventListener("click", async () => {
+
+    if (!auth.currentUser) {
+        alert("Please log in first.");
+        $("accountMenu").classList.add("show");
+        return;
+    }
+
+    $("movieContainer").style.display = "none";
+    $("watchlistSection").style.display = "block";
+
+    await loadWatchlist();
+});
+/* BACK TO MOVIES */
+
+$("backToMovies").addEventListener("click", () => {
+
+    $("watchlistSection").style.display = "none";
+
+    $("movieContainer").style.display = "grid";
+
+});
 
 /* AUTHENTICATION AND ADMIN CHECK */
 
@@ -1310,8 +1404,55 @@ detailsButton.addEventListener("click", () => {
     openMovieDetails(movie);
 });
 
-info.append(title, details, ratingBox, detailsButton, button);
+// ADD TO WATCHLIST BUTTON
 
+const watchlistButton = document.createElement("button");
+
+watchlistButton.textContent = "❤️ Add to Watchlist";
+
+watchlistButton.addEventListener("click", async () => {
+
+    if (!auth.currentUser) {
+        alert("Please log in first.");
+        $("accountMenu").classList.add("show");
+        return;
+    }
+
+    try {
+        await setDoc(
+            doc(
+                db,
+                "users",
+                auth.currentUser.uid,
+                "watchlist",
+                movie.id
+            ),
+            {
+                title: movie.title,
+                poster: movie.poster,
+                genre: movie.genre,
+                year: movie.year,
+                video: movie.video,
+                addedAt: serverTimestamp()
+            }
+        );
+
+        watchlistButton.textContent = "❤️ Saved!";
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to save movie: " + error.message);
+    }
+});
+
+info.append(
+    title,
+    details,
+    ratingBox,
+    detailsButton,
+    button,
+    watchlistButton
+);
         card.append(image, info);
 
         container.append(card);
