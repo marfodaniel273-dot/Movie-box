@@ -483,6 +483,92 @@ footer h2 {
         margin: 20px 4%;
         padding: 18px;
     }
+   /* MOVIE GRID */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    padding: 20px 0;
+}
+
+/* MOVIE CARD */
+.movie-card {
+    background: #191922;
+    border: 1px solid #292936;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(255, 35, 45, 0.2);
+}
+
+/* MOVIE POSTER */
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* MOVIE INFORMATION */
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* WATCH BUTTON */
+.movie-card button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #ed2028;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.movie-card button:hover {
+    background: #c90009;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .movie-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .movie-info {
+        padding: 10px;
+    }
+
+    .movie-info h3 {
+        font-size: 14px;
+    }
+}
 } </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
