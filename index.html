@@ -569,7 +569,42 @@ footer h2 {
         font-size: 14px;
     }
 }
-} </style>
+   
+} /* FIX MOVIE GRID */
+#movieContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* MOVIE CARDS */
+#movieContainer .movie-card {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* POSTERS */
+#movieContainer .movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 900px) {
+    #movieContainer {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 400px) {
+    #movieContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}</style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
     <a href="#home">Home</a>
