@@ -768,6 +768,24 @@ footer h2 {
         font-size: 21px;
     }
 }
+   /* SEARCH RESULTS MESSAGE */
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    color: #aaa;
+}
+
+.no-results h3 {
+    color: #ff3038;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.no-results p {
+    font-size: 15px;
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
@@ -1483,15 +1501,40 @@ $("closePlayer").addEventListener("click", () => {
 });
 
 
-/* SEARCH */
+/* SMART MOVIE SEARCH */
 
 $("search").addEventListener("input", event => {
-    const value = event.target.value.toLowerCase();
 
-    displayMovies(movies.filter(movie =>
-        (movie.title || "").toLowerCase().includes(value) ||
-        (movie.genre || "").toLowerCase().includes(value)
-    ));
+    const value = event.target.value
+        .toLowerCase()
+        .trim();
+
+    const filteredMovies = movies.filter(movie => {
+
+        const title = (movie.title || "").toLowerCase();
+        const genre = (movie.genre || "").toLowerCase();
+        const description = (movie.description || "").toLowerCase();
+        const year = String(movie.year || "");
+
+        return (
+            title.includes(value) ||
+            genre.includes(value) ||
+            description.includes(value) ||
+            year.includes(value)
+        );
+    });
+
+    displayMovies(filteredMovies);
+
+    // SHOW MESSAGE WHEN NO MOVIE IS FOUND
+    if (filteredMovies.length === 0) {
+        $("movieContainer").innerHTML = `
+            <div class="no-results">
+                <h3>🔍 No movies found</h3>
+                <p>Try another movie title, genre or year.</p>
+            </div>
+        `;
+    }
 });
 
 
