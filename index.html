@@ -1587,7 +1587,7 @@ async function loadWatchlist() {
             "<p>Unable to load watchlist.</p>";
     }
    }
-   /* WATCHLIST NAVIGATION */
+  /* OPEN WATCHLIST FROM PROFILE */
 
 $("watchlistTab").addEventListener("click", async () => {
 
@@ -1597,18 +1597,27 @@ $("watchlistTab").addEventListener("click", async () => {
         return;
     }
 
+    $("profilePage").style.display = "none";
+
+    $("home").style.display = "none";
+    $("categories").style.display = "none";
+    $("movies").style.display = "block";
+
     $("movieContainer").style.display = "none";
     $("watchlistSection").style.display = "block";
 
     await loadWatchlist();
-});
+
+}); 
+   
 /* BACK TO MOVIES */
 
 $("backToMovies").addEventListener("click", () => {
 
     $("watchlistSection").style.display = "none";
-
     $("movieContainer").style.display = "grid";
+
+    showPage("home");
 
 });
 
