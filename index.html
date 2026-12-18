@@ -1433,9 +1433,9 @@ async function loadWatchlist() {
                     <div class="movie-actions">
 
                         <button class="watch-btn"
-                            onclick="playMovieById('${movie.movieId}')">
-                            Watch
-                        </button>
+    onclick="playMovie('${escapeHTML(movie.video)}', '${escapeHTML(movie.movieId)}')">
+    Watch
+</button>
 
                         <button onclick="removeSavedMovie('${movie.id}')">
                             Remove
