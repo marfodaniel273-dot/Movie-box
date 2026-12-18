@@ -1813,6 +1813,7 @@ function displayLibraryMovies(list) {
 
 function showPage(page) {
 
+    // HOME
     $("home").style.display =
         page === "home" ? "flex" : "none";
 
@@ -1822,9 +1823,11 @@ function showPage(page) {
     $("movies").style.display =
         page === "home" ? "block" : "none";
 
+    // LIBRARY
     $("libraryPage").style.display =
         page === "library" ? "block" : "none";
 
+    // OTHER PAGES
     $("shortsPage").style.display =
         page === "shorts" ? "block" : "none";
 
@@ -1834,10 +1837,19 @@ function showPage(page) {
     $("profilePage").style.display =
         page === "profile" ? "block" : "none";
 
+    // ADMIN DASHBOARD
+    $("adminDashboard").style.display =
+        page === "home" && isAdmin ? "block" : "none";
+
+    $("adminStatus").style.display =
+        page === "home" && isAdmin ? "block" : "none";
+
+    // LOAD LIBRARY MOVIES
     if (page === "library") {
         displayLibraryMovies(movies);
     }
 
+    // PROFILE
     if (page === "profile") {
         $("profilePageName").textContent =
             auth.currentUser
@@ -1845,6 +1857,7 @@ function showPage(page) {
             : "Please log in to view your profile.";
     }
 
+    // ACTIVE NAVIGATION
     document.querySelectorAll(".bottom-nav-item")
         .forEach(button => {
             button.classList.toggle(
@@ -1852,21 +1865,7 @@ function showPage(page) {
                 button.dataset.page === page
             );
         });
-
 }
-
-document.querySelectorAll(".bottom-nav-item")
-    .forEach(button => {
-
-        button.addEventListener("click", () => {
-            showPage(button.dataset.page);
-        });
-
-    });
-
-$("profileAccountButton").addEventListener("click", () => {
-    $("accountMenu").classList.add("show");
-});
 /* OPEN MOVIE DETAILS */
 
 let selectedMovie = null;
