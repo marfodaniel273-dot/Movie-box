@@ -1088,13 +1088,17 @@ let currentPlayingMovieId = null;
 let lastProgressSave = 0;
 
 // PLAY MOVIE
+
+
+document.getElementById("videoPlayer")
+.addEventListener("timeupdate", async function() {
 async function playMovie(url, movieId = null) {
 
     if (!url) {
         alert("This movie has no video link yet.");
         return;
     }
-    window.playMovie = playMovie;
+    
 
     const video = document.getElementById("videoPlayer");
     const iframe = document.getElementById("youtubePlayer");
@@ -1164,11 +1168,8 @@ async function playMovie(url, movieId = null) {
 
     document.getElementById("player").classList.add("active");
 }
+    window.playMovie = playMovie;
    // SAVE WATCHING PROGRESS AUTOMATICALLY
-
-document.getElementById("videoPlayer")
-.addEventListener("timeupdate", async function() {
-
     if (!currentUser || !currentPlayingMovieId) return;
 
     if (this.currentTime < 5 || !Number.isFinite(this.duration)) {
