@@ -963,6 +963,68 @@ body {
         gap: 12px;
     }
 }
+   /* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94%;
+    max-width: 520px;
+    background: rgba(25, 25, 30, 0.97);
+    border: 1px solid #38383f;
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 5px;
+    z-index: 9999;
+    box-shadow: 0 5px 25px #0009;
+}
+
+.bottom-nav-item {
+    background: transparent;
+    color: #aaa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 12px;
+}
+
+.bottom-nav-item span {
+    font-size: 23px;
+}
+
+.bottom-nav-item small {
+    font-size: 10px;
+}
+
+.bottom-nav-item.active {
+    color: #ed45a5;
+}
+
+.bottom-nav-item:hover {
+    background: transparent;
+    transform: none;
+}
+
+/* EXTRA PAGES */
+
+.extra-page {
+    display: none;
+    min-height: 75vh;
+    padding: 35px 5%;
+}
+
+.extra-page h2 {
+    margin-bottom: 20px;
+    color: #ed45a5;
+}
+
+body {
+    padding-bottom: 90px;
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div>
@@ -1186,7 +1248,56 @@ body {
     allow="autoplay; encrypted-media; picture-in-picture"
     allowfullscreen>
 </iframe>
-</div><footer>
+</div>
+   <!-- BOTTOM NAVIGATION -->
+
+<div class="bottom-navigation">
+
+    <button class="bottom-nav-item active" data-page="home">
+        <span>⌂</span>
+        <small>Home</small>
+    </button>
+
+    <button class="bottom-nav-item" data-page="library">
+        <span>▦</span>
+        <small>Library</small>
+    </button>
+
+    <button class="bottom-nav-item" data-page="shorts">
+        <span>▶</span>
+        <small>Shorts</small>
+    </button>
+
+    <button class="bottom-nav-item" data-page="downloads">
+        <span>⇩</span>
+        <small>Downloads</small>
+    </button>
+
+    <button class="bottom-nav-item" data-page="profile">
+        <span>♟</span>
+        <small>Me</small>
+    </button>
+
+</div>
+
+<!-- EXTRA PAGES -->
+
+<section id="shortsPage" class="extra-page">
+    <h2>🎬 Shorts</h2>
+    <p>Discover short videos on MovieBox.</p>
+</section>
+
+<section id="downloadsPage" class="extra-page">
+    <h2>⬇️ Downloads</h2>
+    <p>Your downloaded movies will appear here.</p>
+</section>
+
+<section id="profilePage" class="extra-page">
+    <h2>👤 My Profile</h2>
+    <p id="profilePageName">Welcome to MovieBox!</p>
+    <button id="profileAccountButton">Account Settings</button>
+</section>
+   <footer>
     <h2>MOVIEBOX</h2>
     <p>Discover. Watch. Enjoy.</p>
     <p>© 2026 MovieBox</p>
@@ -1698,29 +1809,63 @@ function displayLibraryMovies(list) {
 }
 
 
-/* OPEN LIBRARY */
+/* MAIN PAGE NAVIGATION */
 
-$("libraryTab").addEventListener("click", () => {
+function showPage(page) {
 
-    $("home").style.display = "none";
-    $("categories").style.display = "none";
-    $("movies").style.display = "none";
-    $("libraryPage").style.display = "block";
+    $("home").style.display =
+        page === "home" ? "flex" : "none";
 
-    displayLibraryMovies(movies);
+    $("categories").style.display =
+        page === "home" ? "block" : "none";
 
-});
+    $("movies").style.display =
+        page === "home" ? "block" : "none";
 
+    $("libraryPage").style.display =
+        page === "library" ? "block" : "none";
 
-/* RETURN HOME */
+    $("shortsPage").style.display =
+        page === "shorts" ? "block" : "none";
 
-$("homeTab").addEventListener("click", () => {
+    $("downloadsPage").style.display =
+        page === "downloads" ? "block" : "none";
 
-    $("home").style.display = "flex";
-    $("categories").style.display = "block";
-    $("movies").style.display = "block";
-    $("libraryPage").style.display = "none";
+    $("profilePage").style.display =
+        page === "profile" ? "block" : "none";
 
+    if (page === "library") {
+        displayLibraryMovies(movies);
+    }
+
+    if (page === "profile") {
+        $("profilePageName").textContent =
+            auth.currentUser
+            ? "Welcome, " + (auth.currentUser.displayName || auth.currentUser.email)
+            : "Please log in to view your profile.";
+    }
+
+    document.querySelectorAll(".bottom-nav-item")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+        });
+
+}
+
+document.querySelectorAll(".bottom-nav-item")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+            showPage(button.dataset.page);
+        });
+
+    });
+
+$("profileAccountButton").addEventListener("click", () => {
+    $("accountMenu").classList.add("show");
 });
 /* OPEN MOVIE DETAILS */
 
