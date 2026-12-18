@@ -874,9 +874,9 @@ function displayMovies(list, containerId) {
                 <div class="movie-actions">
 
                     <button class="watch-btn"
-                        onclick="playMovieById('${movie.id}')">
-                        Watch
-                    </button>
+    onclick="playMovie('${movie.video}', '${movie.movieId}')">
+    Watch
+</button>
 
                     <button onclick="viewDetails('${movie.id}')">
                         Details
