@@ -908,6 +908,61 @@ body {
         height: 195px;
     }
 }
+   /* LIBRARY PAGE */
+
+.library-tabs,
+.filter-row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 12px 0;
+}
+
+.library-tabs button,
+.filter-row button {
+    background: transparent;
+    color: #aaa;
+    flex-shrink: 0;
+}
+
+.library-tabs button.active {
+    color: #ed45a5;
+    border-bottom: 3px solid #ed45a5;
+    border-radius: 0;
+}
+
+.filter-row button {
+    background: #242424;
+    border-radius: 25px;
+}
+
+.filter-row button.active {
+    background: #ed45a5;
+    color: white;
+}
+
+/* LIBRARY MOVIE GRID */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.library-grid .movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+@media(max-width: 600px) {
+    .library-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
@@ -967,6 +1022,62 @@ body {
         </p>
         <button onclick="goMovies()">Explore Movies</button>
     </div>
+   <!-- LIBRARY PAGE -->
+
+<section id="libraryPage" class="section" style="display:none;">
+
+    <div class="library-tabs">
+        <button class="active">ALL</button>
+        <button>TV Series</button>
+        <button>Shorts</button>
+        <button>Movie</button>
+        <button>Anime</button>
+        <button>Variety Show</button>
+        <button>Talk Show</button>
+        <button>Documentary</button>
+    </div>
+
+    <div class="library-filters">
+
+        <div class="filter-row">
+            <button>All regions</button>
+            <button>America</button>
+            <button>Korea</button>
+            <button>U.K</button>
+            <button>Japan</button>
+            <button>Thailand</button>
+            <button>Europe</button>
+            <button>China</button>
+            <button>India</button>
+        </div>
+
+        <div class="filter-row">
+            <button>All Categories</button>
+            <button>Romance</button>
+            <button>Action</button>
+            <button>Fantasy</button>
+            <button>Animation</button>
+            <button>Suspense</button>
+            <button>Sci-Fi</button>
+            <button>Horror</button>
+            <button>Comedy</button>
+        </div>
+
+        <div class="filter-row">
+            <button class="active">Popularity</button>
+            <button>Recent</button>
+            <button>High Rating</button>
+        </div>
+
+    </div>
+
+    <h2>Explore Movies</h2>
+
+    <div id="libraryMovieContainer" class="library-grid">
+        <p>Loading movies...</p>
+    </div>
+
+</section>
 </section><section class="section" id="categories">
     <h2>Explore Categories</h2><div class="category-list">
     <button class="active" data-genre="All">All</button>
