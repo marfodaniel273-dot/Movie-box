@@ -1025,56 +1025,43 @@ body {
 body {
     padding-bottom: 90px;
 }
+   .profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin-top: 25px;
+}
+
+.profile-actions button {
+    width: 100%;
+    background: #24242e;
+    border: 1px solid #ed45a5;
+}
+
+#profilePage .account-menu {
+    display: none;
+    position: static;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+#profilePage .account-menu.show {
+    display: block;
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div>
 <nav>
     <a href="#home" id="homeTab">Home</a>
-    <button id="libraryTab">Library</button>
     <a href="#movies">Movies</a>
     <a href="#categories">Categories</a>
-    <button id="watchlistTab">❤️ Watchlist</button>
 </nav>
 <div class="header-right">
     <input class="search" id="search" placeholder="Search movies...">
 
-    <div class="account-area">
-        <button id="accountButton">Account ▾</button>
-
-        <div class="account-menu" id="accountMenu">
-
-            <div id="loggedOut">
-                <div class="auth-box" id="authBox">
-                    <h3 id="formTitle">Welcome Back</h3>
-
-                    <input id="name" placeholder="Full Name" style="display:none">
-                    <input id="email" type="email" placeholder="Email Address">
-                    <input id="password" type="password" placeholder="Password">
-
-                    <button id="showPassword" class="secondary">Show Password</button>
-                    <button id="submitAuth">Login</button>
-                    <button id="googleLogin" class="secondary">Continue with Google</button>
-
-                    <p id="switchText">
-                        New to MovieBox?
-                        <a id="switchMode">Create Account</a>
-                    </p>
-
-                    <p id="accountMessage"></p>
-                </div>
-            </div>
-
-            <div id="loggedIn" style="display:none">
-                <h3>My Account</h3>
-                <p id="profileName"></p>
-                <p id="profileEmail"></p>
-                <button id="logoutButton">Logout</button>
-            </div>
-
-        </div>
-    </div>
-</div>
-
+    
 </header><section class="hero" id="home">
     <div class="hero-content">
         <div class="badge">PREMIUM ENTERTAINMENT</div>
@@ -1291,12 +1278,65 @@ body {
     <h2>⬇️ Downloads</h2>
     <p>Your downloaded movies will appear here.</p>
 </section>
-
 <section id="profilePage" class="extra-page">
+
     <h2>👤 My Profile</h2>
+
     <p id="profilePageName">Welcome to MovieBox!</p>
-    <button id="profileAccountButton">Account Settings</button>
+
+    <div class="profile-actions">
+
+        <button id="accountButton">
+            👤 Account Settings
+        </button>
+
+        <button id="watchlistTab">
+            ❤️ My Watchlist
+        </button>
+
+    </div>
+
+    <div class="account-area">
+        <div class="account-menu" id="accountMenu">
+
+            <div id="loggedOut">
+                <div class="auth-box" id="authBox">
+                    <h3 id="formTitle">Welcome Back</h3>
+
+                    <input id="name" placeholder="Full Name" style="display:none">
+                    <input id="email" type="email" placeholder="Email Address">
+                    <input id="password" type="password" placeholder="Password">
+
+                    <button id="showPassword" class="secondary">
+                        Show Password
+                    </button>
+
+                    <button id="submitAuth">Login</button>
+                    <button id="googleLogin" class="secondary">
+                        Continue with Google
+                    </button>
+
+                    <p id="switchText">
+                        New to MovieBox?
+                        <a id="switchMode">Create Account</a>
+                    </p>
+
+                    <p id="accountMessage"></p>
+                </div>
+            </div>
+
+            <div id="loggedIn" style="display:none">
+                <h3>My Account</h3>
+                <p id="profileName"></p>
+                <p id="profileEmail"></p>
+                <button id="logoutButton">Logout</button>
+            </div>
+
+        </div>
+    </div>
+
 </section>
+
    <footer>
     <h2>MOVIEBOX</h2>
     <p>Discover. Watch. Enjoy.</p>
