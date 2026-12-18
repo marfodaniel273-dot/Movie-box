@@ -1072,8 +1072,10 @@ document.getElementById("detailsSaveButton").onclick = () => {
     if (selectedMovie) saveMovie(selectedMovie.id);
 };
 
-
 /* VIDEO PLAYER */
+
+let currentPlayingMovieId = null;
+let lastProgressSave = 0;
 
 window.playMovieById = function(id) {
 
@@ -1081,24 +1083,17 @@ window.playMovieById = function(id) {
 
     if (movie) {
         playMovie(movie.video, movie.id);
+    } else {
+        alert("Movie not found. It may have been deleted.");
     }
 };
 
-let currentPlayingMovieId = null;
-let lastProgressSave = 0;
-
-// PLAY MOVIE
-
-
-document.getElementById("videoPlayer")
-.addEventListener("timeupdate", async function() {
 async function playMovie(url, movieId = null) {
 
     if (!url) {
-        alert("This movie has no video link yet.");
+        alert("This movie has no video link.");
         return;
     }
-    
 
     const video = document.getElementById("videoPlayer");
     const iframe = document.getElementById("youtubePlayer");
@@ -1120,7 +1115,9 @@ async function playMovie(url, movieId = null) {
         video.style.display = "none";
 
         iframe.src =
-            "https://www.youtube.com/embed/" + youtubeId + "?autoplay=1";
+            "https://www.youtube.com/embed/" +
+            youtubeId +
+            "?autoplay=1";
 
     } else {
 
@@ -1131,45 +1128,56 @@ async function playMovie(url, movieId = null) {
 
         video.onloadedmetadata = async () => {
 
-            if (!currentUser || !movieId) return;
+            if (currentUser && movieId) {
 
-            try {
+                try {
 
-                const progressRef = doc(
-                    db,
-                    "users",
-                    currentUser.uid,
-                    "progress",
-                    movieId
-                );
+                    const progressRef = doc(
+                        db,
+                        "users",
+                        currentUser.uid,
+                        "progress",
+                        movieId
+                    );
 
-                const saved = await getDoc(progressRef);
+                    const saved = await getDoc(progressRef);
 
-                if (saved.exists()) {
+                    if (saved.exists()) {
 
-                    const seconds = Number(saved.data().position || 0);
+                        const seconds =
+                            Number(saved.data().position || 0);
 
-                    if (
-                        seconds > 5 &&
-                        seconds < video.duration - 5 &&
-                        confirm("Continue from where you stopped?")
-                    ) {
-                        video.currentTime = seconds;
+                        if (
+                            seconds > 5 &&
+                            seconds < video.duration - 5 &&
+                            confirm("Continue from where you stopped?")
+                        ) {
+                            video.currentTime = seconds;
+                        }
                     }
-                }
 
-            } catch (error) {
-                console.error("Progress loading error:", error);
+                } catch (error) {
+                    console.error("Progress loading error:", error);
+                }
             }
 
-            video.play().catch(() => {});
+            video.play().catch(error => {
+                console.error("Video playback error:", error);
+            });
         };
     }
 
     document.getElementById("player").classList.add("active");
 }
-    window.playMovie = playMovie;
-   // SAVE WATCHING PROGRESS AUTOMATICALLY
+
+window.playMovie = playMovie;
+
+
+// SAVE WATCHING PROGRESS AUTOMATICALLY
+
+document.getElementById("videoPlayer")
+.addEventListener("timeupdate", async function() {
+
     if (!currentUser || !currentPlayingMovieId) return;
 
     if (this.currentTime < 5 || !Number.isFinite(this.duration)) {
@@ -1178,7 +1186,6 @@ async function playMovie(url, movieId = null) {
 
     const now = Date.now();
 
-    // Save every 10 seconds
     if (now - lastProgressSave < 10000) return;
 
     lastProgressSave = now;
@@ -1231,8 +1238,13 @@ document.getElementById("videoPlayer")
         console.error(error);
     }
 
-}); 
-    async function saveCurrentProgress() {
+});
+
+
+// SAVE CURRENT PROGRESS
+
+async function saveCurrentProgress() {
+
     const video = document.getElementById("videoPlayer");
 
     if (
@@ -1245,6 +1257,7 @@ document.getElementById("videoPlayer")
     }
 
     try {
+
         await setDoc(
             doc(
                 db,
@@ -1260,10 +1273,15 @@ document.getElementById("videoPlayer")
                 updatedAt: serverTimestamp()
             }
         );
+
     } catch (error) {
         console.error("Could not save progress:", error);
     }
 }
+
+
+// GET YOUTUBE VIDEO ID
+
 function getYouTubeId(url) {
 
     try {
@@ -1292,6 +1310,9 @@ function getYouTubeId(url) {
     return null;
 }
 
+
+// CLOSE VIDEO PLAYER
+
 document.getElementById("closePlayer").onclick = closePlayer;
 
 async function closePlayer() {
@@ -1309,6 +1330,7 @@ async function closePlayer() {
 
     document.getElementById("player").classList.remove("active");
 }
+
 
 /* WATCHLIST */
 
