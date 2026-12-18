@@ -965,13 +965,14 @@ body {
 }
 </style>
 </head><body><header>
-    <div class="logo">MOVIEBOX</div><nav>
-    <a href="#home">Home</a>
+    <div class="logo">MOVIEBOX</div>
+<nav>
+    <a href="#home" id="homeTab">Home</a>
+    <button id="libraryTab">Library</button>
     <a href="#movies">Movies</a>
     <a href="#categories">Categories</a>
-       <button id="watchlistTab">❤️ Watchlist</button>
+    <button id="watchlistTab">❤️ Watchlist</button>
 </nav>
-
 <div class="header-right">
     <input class="search" id="search" placeholder="Search movies...">
 
@@ -1649,6 +1650,78 @@ info.append(
         container.append(card);
     });
 }
+   /* LIBRARY MOVIES */
+
+function displayLibraryMovies(list) {
+
+    const container = $("libraryMovieContainer");
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML = "<p>No movies available.</p>";
+        return;
+    }
+
+    list.forEach(movie => {
+
+        const card = document.createElement("div");
+        card.className = "movie-card";
+
+        const image = document.createElement("img");
+        image.src = movie.poster || "";
+        image.alt = movie.title || "Movie poster";
+
+        const info = document.createElement("div");
+        info.className = "movie-info";
+
+        const title = document.createElement("h3");
+        title.textContent = movie.title || "Untitled";
+
+        const genre = document.createElement("p");
+        genre.textContent = movie.genre || "Movie";
+
+        const detailsButton = document.createElement("button");
+        detailsButton.textContent = "View Details";
+
+        detailsButton.addEventListener("click", () => {
+            openMovieDetails(movie);
+        });
+
+        info.append(title, genre, detailsButton);
+
+        card.append(image, info);
+
+        container.append(card);
+
+    });
+}
+
+
+/* OPEN LIBRARY */
+
+$("libraryTab").addEventListener("click", () => {
+
+    $("home").style.display = "none";
+    $("categories").style.display = "none";
+    $("movies").style.display = "none";
+    $("libraryPage").style.display = "block";
+
+    displayLibraryMovies(movies);
+
+});
+
+
+/* RETURN HOME */
+
+$("homeTab").addEventListener("click", () => {
+
+    $("home").style.display = "flex";
+    $("categories").style.display = "block";
+    $("movies").style.display = "block";
+    $("libraryPage").style.display = "none";
+
+});
 /* OPEN MOVIE DETAILS */
 
 let selectedMovie = null;
