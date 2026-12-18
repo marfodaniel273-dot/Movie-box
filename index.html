@@ -1191,15 +1191,17 @@ window.saveMovie = async function(id) {
         );
 
         await setDoc(watchlistRef, {
-            title: movie.title,
-            poster: movie.poster,
-            genre: movie.genre,
-            year: movie.year,
-            video: movie.video,
-            description: movie.description,
-            rating: movie.rating,
+
+            title: movie.title || "Untitled",
+            poster: movie.poster || "",
+            genre: movie.genre || "General",
+            year: movie.year || "",
+            video: movie.video || "",
+            description: movie.description || "",
+            rating: Number(movie.rating ?? 0),
             movieId: id,
             savedAt: serverTimestamp()
+
         });
 
         alert("Movie saved successfully!");
@@ -1208,10 +1210,7 @@ window.saveMovie = async function(id) {
 
         console.error("WATCHLIST ERROR:", error);
 
-        alert(
-            "Error code: " + error.code +
-            "\nMessage: " + error.message
-        );
+        alert("Error: " + error.message);
     }
 };
 
