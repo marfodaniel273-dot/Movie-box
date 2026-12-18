@@ -1168,37 +1168,50 @@ function closePlayer() {
 window.saveMovie = async function(id) {
 
     if (!currentUser) {
-        alert("Please login before saving movies.");
+        alert("Please login first.");
         showPage("profile");
         return;
     }
 
     const movie = movies.find(item => item.id === id);
 
-    if (!movie) return;
+    if (!movie) {
+        alert("Movie not found.");
+        return;
+    }
 
     try {
 
-        await setDoc(
-            doc(db, "users", currentUser.uid, "watchlist", id),
-            {
-                title: movie.title,
-                poster: movie.poster,
-                genre: movie.genre,
-                year: movie.year,
-                video: movie.video,
-                description: movie.description,
-                rating: movie.rating,
-                movieId: id,
-                savedAt: serverTimestamp()
-            }
+        const watchlistRef = doc(
+            db,
+            "users",
+            currentUser.uid,
+            "watchlist",
+            id
         );
 
-        alert("Movie saved to your Watchlist!");
+        await setDoc(watchlistRef, {
+            title: movie.title,
+            poster: movie.poster,
+            genre: movie.genre,
+            year: movie.year,
+            video: movie.video,
+            description: movie.description,
+            rating: movie.rating,
+            movieId: id,
+            savedAt: serverTimestamp()
+        });
+
+        alert("Movie saved successfully!");
 
     } catch (error) {
-        console.error(error);
-        alert("Could not save movie. Check your Firestore rules.");
+
+        console.error("WATCHLIST ERROR:", error);
+
+        alert(
+            "Error code: " + error.code +
+            "\nMessage: " + error.message
+        );
     }
 };
 
