@@ -1,1347 +1,752 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MovieBox Premium</title>  <style>
-    * {
+<title>MovieBox - Entertainment</title>
+
+<style>
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+:root {
+    --bg: #09090d;
+    --card: #17171f;
+    --red: #e50935;
+    --text: #ffffff;
+    --muted: #aaaab5;
 }
 
 body {
-    background: #09090d;
-    color: #fff;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
+    padding-bottom: 85px;
 }
 
-/* HEADER */
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
 
 header {
-    min-height: 75px;
-    padding: 15px 5%;
-    background: rgba(12, 12, 18, 0.97);
+    height: 65px;
+    background: #101016;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    padding: 0 5%;
     position: sticky;
     top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #25252e;
+    z-index: 50;
+    border-bottom: 1px solid #252530;
 }
 
 .logo {
-    color: #ff3030;
-    font-size: 29px;
-    font-weight: 900;
-    letter-spacing: 2px;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--red);
 }
 
-nav {
-    display: flex;
-    gap: 25px;
+.logo span {
+    color: white;
 }
 
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #ff3030;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.search {
-    width: 190px;
-    padding: 12px 17px;
-    background: #20202a;
-    border: 1px solid #383844;
+.search-box {
+    width: 250px;
+    background: #24242d;
+    border: 1px solid #383843;
     border-radius: 25px;
+    padding: 10px 15px;
     color: white;
     outline: none;
 }
 
-.search:focus {
-    border-color: #ff3030;
-}
-
-/* BUTTONS */
-
-button {
-    background: #ed2929;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #bd1717;
-    transform: translateY(-2px);
-}
-
-/* ACCOUNT */
-
-.account-area {
-    position: relative;
-}
-
-.account-menu {
+.page {
     display: none;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 12px);
-    width: 290px;
-    padding: 20px;
-    background: #191922;
-    border: 1px solid #383945;
-    border-radius: 12px;
-    box-shadow: 0 10px 35px #0009;
-    z-index: 200;
+    min-height: 75vh;
+    padding: 25px 5%;
 }
 
-.account-menu.show {
+.page.active {
     display: block;
 }
 
-.account-menu h3 {
-    margin-bottom: 15px;
-}
-
-.account-menu p {
-    color: #bbb;
-    margin: 10px 0;
-    overflow-wrap: anywhere;
-}
-
-.account-menu input {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border: 1px solid #444;
-    background: #252630;
-    color: white;
-    border-radius: 6px;
-}
-
-.account-menu button {
-    width: 100%;
-    margin-top: 9px;
-}
-
-.account-menu a,
-.auth-box a {
-    color: #ff5555;
-    cursor: pointer;
-}
-
-.account-menu .secondary {
-    background: #30313c;
-}
-
-#accountMessage {
-    font-size: 12px;
-    color: #ff7777;
-}
-
-/* HERO */
-
 .hero {
-    min-height: 480px;
-    padding: 100px 7%;
+    min-height: 390px;
+    border-radius: 18px;
+    padding: 55px 35px;
     display: flex;
     align-items: center;
     background:
-        linear-gradient(90deg, #09090d 5%, transparent 100%),
-        linear-gradient(120deg, #681414, #242044, #09090d);
-    position: relative;
+      linear-gradient(90deg, #09090d 5%, rgba(9,9,13,.85) 45%, transparent),
+      linear-gradient(0deg, #09090d, transparent),
+      url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400")
+      center/cover;
 }
 
 .hero-content {
-    max-width: 570px;
+    max-width: 500px;
 }
 
-.badge {
-    color: #ff4545;
-    letter-spacing: 4px;
+.hero small {
+    color: var(--red);
     font-weight: bold;
-    margin-bottom: 18px;
+    letter-spacing: 3px;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 5vw, 58px);
-    margin-bottom: 20px;
-    line-height: 1.1;
+    font-size: clamp(35px, 6vw, 58px);
+    margin: 15px 0;
 }
 
 .hero p {
     color: #ccc;
-    line-height: 1.8;
-    margin-bottom: 28px;
-    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
 }
 
-/* SECTIONS */
-
-.section {
-    padding: 40px 5%;
+.primary-btn {
+    background: var(--red);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
 }
 
-.section h2 {
-    margin-bottom: 25px;
-    font-size: 25px;
-    border-left: 4px solid #ed2929;
-    padding-left: 13px;
+.secondary-btn {
+    background: #30303b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
 }
 
-/* CATEGORIES */
+.section-title {
+    margin: 30px 0 18px;
+    font-size: 23px;
+}
 
-.category-list {
+.categories {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     overflow-x: auto;
-    padding-bottom: 15px;
+    padding-bottom: 10px;
 }
 
-.category-list button {
+.category-btn {
     background: #22222c;
-    border: 1px solid #383844;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
     white-space: nowrap;
 }
 
-.category-list button.active {
-    background: #ed2929;
-    border-color: #ed2929;
+.category-btn.active,
+.category-btn:hover {
+    background: var(--red);
 }
 
-/* MOVIE CARDS */
-
-.movie-container {
+.movie-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 20px;
 }
 
 .movie-card {
-    background: #171720;
+    background: var(--card);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #282833;
-    transition: 0.3s;
+    transition: .2s;
 }
 
 .movie-card:hover {
-    transform: translateY(-7px);
-    border-color: #ed2929;
-    box-shadow: 0 10px 25px #0008;
-}
-
-.movie-card img {
-    width: 100%;
-    height: 270px;
-    object-fit: cover;
-    background: #252630;
-}
-
-.movie-info {
-    padding: 15px;
-}
-
-.movie-info h3 {
-    font-size: 15px;
-    margin-bottom: 9px;
-}
-
-.movie-info p {
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 14px;
-}
-
-.movie-info button {
-    width: 100%;
-}
-
-/* LOGIN */
-
-.auth-box {
-    display: none;
-    padding: 20px 0;
-}
-
-.auth-box input {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border-radius: 6px;
-    border: 1px solid #444;
-    background: #252630;
-    color: white;
-}
-
-.auth-box button {
-    width: 100%;
-    margin-top: 8px;
-}
-
-.auth-box p {
-    color: #bbb;
-    margin-top: 12px;
-    font-size: 13px;
-}
-
-/* ADMIN DASHBOARD */
-
-.admin {
-    display: none;
-    max-width: 1050px;
-    margin: 40px auto;
-    padding: 30px;
-    background: #171720;
-    border: 1px solid #30303a;
-    border-radius: 15px;
-}
-
-.admin h2 {
-    margin-bottom: 20px;
-    color: #ff4545;
-}
-
-.admin h3 {
-    margin: 25px 0 15px;
-}
-
-.admin input,
-.admin textarea,
-.admin select {
-    width: 100%;
-    padding: 14px;
-    margin: 7px 0;
-    border: 1px solid #444;
-    border-radius: 7px;
-    background: #252630;
-    color: white;
-}
-
-.admin textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.admin button {
-    margin: 8px 0;
-}
-
-.admin-movie {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    border-bottom: 1px solid #383945;
-}
-
-.admin-movie button {
-    background: #a71919;
-}
-
-/* VIDEO PLAYER */
-
-.player {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: radial-gradient(circle at top, #351010, #08090d 65%);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 25px;
-    padding: 20px;
-}
-
-#youtubePlayer {
-    display: none;
-    width: 95%;
-    max-width: 1000px;
-    aspect-ratio: 16 / 9;
-    border: 2px solid #292a35;
-    border-radius: 12px;
-    background: black;
-}
-
-.player video {
-    width: 95%;
-    max-width: 1000px;
-    max-height: 75vh;
-    border-radius: 12px;
-}
-
-/* FOOTER */
-
-footer {
-    background: #111219;
-    text-align: center;
-    padding: 40px;
-    color: #aaa;
-    margin-top: 45px;
-    border-top: 1px solid #292933;
-}
-
-footer h2 {
-    color: #ff3030;
-    margin-bottom: 12px;
-    letter-spacing: 3px;
-}
-
-/* TABLETS */
-
-@media(max-width: 850px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    .movie-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-}
-
-/* MOBILE PHONES */
-
-@media(max-width: 550px) {
-    header {
-        padding: 15px 4%;
-    }
-
-    nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    nav a {
-        font-size: 13px;
-    }
-
-    .header-right {
-        width: 100%;
-    }
-
-    .search {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .account-menu {
-        width: min(290px, calc(100vw - 24px));
-    }
-
-    .hero {
-        min-height: 350px;
-        padding: 60px 6%;
-    }
-
-    .hero h1 {
-        font-size: 34px;
-    }
-
-    .movie-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
-    }
-
-    .movie-card img {
-        height: 210px;
-    }
-
-    .section {
-        padding: 28px 4%;
-    }
-
-    .admin {
-        margin: 20px 4%;
-        padding: 18px;
-    }
-   /* MOVIE GRID */
-.movie-container {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 22px;
-    padding: 20px 0;
-}
-
-/* MOVIE CARD */
-.movie-card {
-    background: #191922;
-    border: 1px solid #292936;
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.movie-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(255, 35, 45, 0.2);
-}
-
-/* MOVIE POSTER */
-.movie-card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    height: auto;
-    object-fit: cover;
-    display: block;
-}
-
-/* MOVIE INFORMATION */
-.movie-info {
-    padding: 15px;
-}
-
-.movie-info h3 {
-    color: white;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.movie-info p {
-    color: #aaa;
-    font-size: 13px;
-}
-
-/* WATCH BUTTON */
-.movie-card button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: #ed2028;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.movie-card button:hover {
-    background: #c90009;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-    .movie-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .movie-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .movie-info {
-        padding: 10px;
-    }
-
-    .movie-info h3 {
-        font-size: 14px;
-    }
-}
-   
-} /* FIX MOVIE GRID */
-#movieContainer {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    width: 100%;
-}
-
-/* MOVIE CARDS */
-#movieContainer .movie-card {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* POSTERS */
-#movieContainer .movie-card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-}
-
-/* TABLET AND DESKTOP */
-@media (min-width: 900px) {
-    #movieContainer {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-/* SMALL PHONES */
-@media (max-width: 400px) {
-    #movieContainer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-}
-/* MOVIE RATINGS */
-
-.movie-rating {
-    color: #ffc107;
-    font-size: 14px;
-    font-weight: bold;
-    margin: 10px 0;
-    letter-spacing: 1px;
-}
-
-/* MOVIE DETAILS */
-
-.movie-details {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(0, 0, 0, 0.9);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.details-content {
-    background: #191922;
-    border: 1px solid #333;
-    border-radius: 15px;
-    padding: 20px;
-    width: 100%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-    color: white;
-}
-
-.details-content img {
-    width: 100%;
-    max-height: 300px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
-.details-content h2 {
-    color: #ff3038;
-    margin: 15px 0;
-}
-
-.details-content p {
-    color: #ccc;
-    line-height: 1.6;
-}
-
-.close-details {
-    display: block;
-    margin-left: auto;
-    margin-bottom: 15px;
-    background: #ed2028;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 7px;
-}
-
-#detailsWatchButton {
-    width: 100%;
-    padding: 14px;
-    background: #ed2028;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-}
-   /* CINEMATIC DETAILS UPGRADE */
-
-.movie-details {
-    backdrop-filter: blur(10px);
-    animation: detailsFadeIn 0.35s ease;
-}
-
-.details-content {
-    position: relative;
-    background: linear-gradient(
-        145deg,
-        #242431,
-        #111116
-    );
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-    animation: detailsSlideUp 0.4s ease;
-}
-
-.details-content img {
-    display: block;
-    width: 100%;
-    max-width: 240px;
-    height: 320px;
-    object-fit: cover;
-    margin: 0 auto 20px;
-    border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-}
-
-.details-content h2 {
-    font-size: 25px;
-    letter-spacing: 0.5px;
-}
-
-.details-content p {
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-#detailsWatchButton {
-    background: linear-gradient(90deg, #ed2028, #ff4b2b);
-    font-size: 16px;
-    padding: 16px;
-    transition: 0.3s ease;
-}
-
-#detailsWatchButton:hover {
-    transform: scale(1.02);
-    box-shadow: 0 8px 25px rgba(237,32,40,0.35);
-}
-
-.close-details {
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.close-details:hover {
-    background: #b90009;
-}
-
-@keyframes detailsFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes detailsSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 600px) {
-    .details-content {
-        padding: 16px;
-    }
-
-    .details-content img {
-        height: 260px;
-        max-width: 190px;
-    }
-
-    .details-content h2 {
-        font-size: 21px;
-    }
-}
-   /* SEARCH RESULTS MESSAGE */
-
-.no-results {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 50px 20px;
-    color: #aaa;
-}
-
-.no-results h3 {
-    color: #ff3038;
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.no-results p {
-    font-size: 15px;
-}
-  /* MOVIE RECOMMENDATIONS */
-
-.recommendations-section {
-    margin-top: 25px;
-}
-
-.recommendations-section h3 {
-    color: white;
-    margin-bottom: 15px;
-}
-
-.recommendations {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.recommendation-card {
-    background: #252530;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.recommendation-card:hover {
     transform: translateY(-5px);
 }
 
-.recommendation-card img {
+.movie-card img {
     width: 100%;
-    height: 150px;
+    height: 225px;
     object-fit: cover;
-    border-radius: 0;
-    margin: 0;
+    background: #292933;
 }
 
-.recommendation-card p {
-    padding: 10px;
-    font-size: 13px;
-    color: white;
-} 
-   /* MOVIEBOX STREAMING DESIGN */
-
-body {
-    background: #111;
+.movie-info {
+    padding: 12px;
 }
 
-/* HORIZONTAL MOVIE ROW */
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
 
-#movieContainer {
+.movie-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.movie-actions {
     display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 10px 0 20px;
-    scroll-behavior: smooth;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
-#movieContainer::-webkit-scrollbar {
-    height: 5px;
-}
-
-#movieContainer::-webkit-scrollbar-thumb {
-    background: #e83e9c;
-    border-radius: 10px;
-}
-
-/* MOVIE CARDS */
-
-#movieContainer .movie-card {
-    flex: 0 0 155px;
-    width: 155px;
-    border-radius: 10px;
-    background: #1c1c1c;
-    border: none;
-    overflow: hidden;
-}
-
-#movieContainer .movie-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-#movieContainer .movie-info {
-    padding: 10px;
-}
-
-#movieContainer .movie-info h3 {
-    font-size: 13px;
+.movie-actions button {
+    padding: 8px 9px;
+    border-radius: 5px;
+    font-size: 11px;
     color: white;
+    background: #30303b;
 }
 
-#movieContainer .movie-info p {
-    font-size: 11px;
+.movie-actions .watch-btn {
+    background: var(--red);
 }
 
-#movieContainer .movie-card button {
-    font-size: 11px;
-    padding: 9px;
+.movie-actions button:hover {
+    opacity: .8;
 }
 
-/* SECTION HEADINGS */
-
-.section h2 {
-    border-left: 3px solid #e83e9c;
-    font-size: 21px;
-}
-
-/* MOBILE */
-
-@media(max-width: 550px) {
-    #movieContainer .movie-card {
-        flex: 0 0 135px;
-        width: 135px;
-    }
-
-    #movieContainer .movie-card img {
-        height: 195px;
-    }
-}
-   /* LIBRARY PAGE */
-
-.library-tabs,
 .filter-row {
     display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding: 12px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
 }
 
-.library-tabs button,
-.filter-row button {
-    background: transparent;
-    color: #aaa;
-    flex-shrink: 0;
-}
-
-.library-tabs button.active {
-    color: #ed45a5;
-    border-bottom: 3px solid #ed45a5;
-    border-radius: 0;
-}
-
-.filter-row button {
-    background: #242424;
-    border-radius: 25px;
-}
-
-.filter-row button.active {
-    background: #ed45a5;
+.filter-row select {
+    background: #22222c;
     color: white;
+    padding: 11px;
+    border: 1px solid #393944;
+    border-radius: 7px;
 }
 
-/* LIBRARY MOVIE GRID */
-
-.library-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 25px;
+.empty-message {
+    color: var(--muted);
+    padding: 30px 0;
+    text-align: center;
+    line-height: 1.7;
 }
-
-.library-grid .movie-card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-}
-
-@media(max-width: 600px) {
-    .library-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-    }
-}
-   /* BOTTOM NAVIGATION */
 
 .bottom-navigation {
     position: fixed;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 94%;
-    max-width: 520px;
-    background: rgba(25, 25, 30, 0.97);
-    border: 1px solid #38383f;
-    border-radius: 22px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #111118;
+    border-top: 1px solid #292934;
     display: flex;
     justify-content: space-around;
-    padding: 10px 5px;
-    z-index: 9999;
-    box-shadow: 0 5px 25px #0009;
+    align-items: center;
+    z-index: 100;
 }
 
 .bottom-nav-item {
     background: transparent;
-    color: #aaa;
+    color: #9999a5;
+    font-size: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 7px 12px;
+    gap: 5px;
+    padding: 8px;
 }
 
 .bottom-nav-item span {
-    font-size: 23px;
-}
-
-.bottom-nav-item small {
-    font-size: 10px;
+    font-size: 20px;
 }
 
 .bottom-nav-item.active {
-    color: #ed45a5;
+    color: var(--red);
 }
 
-.bottom-nav-item:hover {
-    background: transparent;
-    transform: none;
+.panel {
+    background: var(--card);
+    border: 1px solid #30303a;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 20px 0;
 }
 
-/* EXTRA PAGES */
-
-.extra-page {
-    display: none;
-    min-height: 75vh;
-    padding: 35px 5%;
+.panel h2 {
+    margin-bottom: 15px;
 }
 
-.extra-page h2 {
-    margin-bottom: 20px;
-    color: #ed45a5;
-}
-
-body {
-    padding-bottom: 90px;
-}
-   .profile-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    max-width: 400px;
-    margin-top: 25px;
-}
-
-.profile-actions button {
+.form-input {
     width: 100%;
+    padding: 13px;
     background: #24242e;
-    border: 1px solid #ed45a5;
+    color: white;
+    border: 1px solid #3b3b47;
+    border-radius: 7px;
+    margin: 8px 0 15px;
+    outline: none;
 }
 
-#profilePage .account-menu {
-    display: none;
-    position: static;
+.form-label {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.form-button {
     width: 100%;
-    max-width: 400px;
+    padding: 13px;
+    background: var(--red);
+    color: white;
+    border-radius: 7px;
+    margin-top: 8px;
+}
+
+.text-button {
+    background: transparent;
+    color: #ff526e;
+    margin-top: 15px;
+    padding: 5px;
+}
+
+.message {
+    margin: 12px 0;
+    color: #ff7188;
+    font-size: 13px;
+}
+
+#adminDashboard {
+    display: none;
+}
+
+.admin-movie {
+    background: #252530;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.delete-btn {
+    background: #a90025;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 25px 15px;
+}
+
+.overlay.active {
+    display: block;
+}
+
+.overlay-content {
+    max-width: 850px;
+    margin: 35px auto;
+    background: #181820;
+    border-radius: 14px;
+    padding: 25px;
+    position: relative;
+}
+
+.close-btn {
+    background: #33333e;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 6px;
+    float: right;
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.details-layout img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.details-layout p {
+    color: #bbb;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+#videoPlayer, #youtubePlayer {
+    width: 100%;
+    height: 65vh;
+    background: black;
+    border: none;
     margin-top: 20px;
 }
 
-#profilePage .account-menu.show {
-    display: block;
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 15px;
+    }
+
+    .search-box {
+        width: 48%;
+    }
+
+    .hero {
+        min-height: 330px;
+        padding: 25px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .movie-card img {
+        height: 190px;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-layout img {
+        max-width: 220px;
+    }
 }
 </style>
-</head><body><header>
-    <div class="logo">MOVIEBOX</div>
-<nav>
-    <a href="#home" id="homeTab">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#categories">Categories</a>
-</nav>
-<div class="header-right">
-    <input class="search" id="search" placeholder="Search movies...">
+</head>
 
-    
-</header><section class="hero" id="home">
-    <div class="hero-content">
-        <div class="badge">PREMIUM ENTERTAINMENT</div>
-        <h1>Unlimited Entertainment</h1>
-        <p>
-            Discover amazing movies, explore exciting categories
-            and enjoy your favourite films in one place.
+<body>
+
+<header>
+    <div class="logo">MOVIE<span>BOX</span></div>
+    <input
+        class="search-box"
+        id="searchInput"
+        type="search"
+        placeholder="Search movies..."
+    >
+</header>
+
+<!-- HOME -->
+<section class="page active" id="homePage">
+
+    <div class="hero">
+        <div class="hero-content">
+            <small>PREMIUM ENTERTAINMENT</small>
+            <h1>Unlimited Entertainment</h1>
+            <p>
+                Discover movies, explore stories and enjoy
+                entertainment in one place.
+            </p>
+            <button class="primary-btn" onclick="showPage('library')">
+                Explore Movies
+            </button>
+        </div>
+    </div>
+
+    <h2 class="section-title">Explore Categories</h2>
+
+    <div class="categories" id="homeCategories">
+        <button class="category-btn active" onclick="chooseGenre('All',this)">All</button>
+        <button class="category-btn" onclick="chooseGenre('Action',this)">Action</button>
+        <button class="category-btn" onclick="chooseGenre('Comedy',this)">Comedy</button>
+        <button class="category-btn" onclick="chooseGenre('Adventure',this)">Adventure</button>
+        <button class="category-btn" onclick="chooseGenre('Romance',this)">Romance</button>
+        <button class="category-btn" onclick="chooseGenre('Sci-Fi',this)">Sci-Fi</button>
+        <button class="category-btn" onclick="chooseGenre('Drama',this)">Drama</button>
+        <button class="category-btn" onclick="chooseGenre('Shorts',this)">Shorts</button>
+    </div>
+
+    <h2 class="section-title">Popular Movies</h2>
+    <div class="movie-grid" id="movieContainer"></div>
+
+</section>
+
+<!-- LIBRARY -->
+<section class="page" id="libraryPage">
+
+    <h1>Movie Library</h1>
+    <p style="color:#aaa;margin-top:8px">
+        Explore movies available on MovieBox.
+    </p>
+
+    <div class="filter-row">
+
+        <select id="genreFilter">
+            <option value="All">All Categories</option>
+            <option>Action</option>
+            <option>Comedy</option>
+            <option>Adventure</option>
+            <option>Romance</option>
+            <option>Sci-Fi</option>
+            <option>Drama</option>
+            <option>Shorts</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="popular">Popularity</option>
+            <option value="recent">Recent</option>
+            <option value="rating">High Rating</option>
+        </select>
+
+        <select id="typeFilter">
+            <option value="All">All Types</option>
+            <option value="Movie">Movies</option>
+            <option value="Short">Shorts</option>
+        </select>
+
+    </div>
+
+    <div class="movie-grid" id="libraryMovieContainer"></div>
+
+</section>
+
+<!-- SHORTS -->
+<section class="page" id="shortsPage">
+    <h1>MovieBox Shorts</h1>
+    <p style="color:#aaa;margin:12px 0 25px">
+        Discover short-form entertainment.
+    </p>
+
+    <div class="movie-grid" id="shortsContainer"></div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="page" id="downloadsPage">
+    <h1>Downloads</h1>
+
+    <div class="panel">
+        <h2>Your Downloads</h2>
+        <p style="color:#aaa;line-height:1.7">
+            This section is ready for downloadable videos.
+            Regular streaming links do not automatically become
+            offline downloads. Only use video files you have
+            permission to download.
         </p>
-        <button onclick="goMovies()">Explore Movies</button>
     </div>
-   <!-- LIBRARY PAGE -->
+</section>
 
-<section id="libraryPage" class="section" style="display:none;">
+<!-- PROFILE -->
+<section class="page" id="profilePage">
 
-    <div class="library-tabs">
-        <button class="active">ALL</button>
-        <button>TV Series</button>
-        <button>Shorts</button>
-        <button>Movie</button>
-        <button>Anime</button>
-        <button>Variety Show</button>
-        <button>Talk Show</button>
-        <button>Documentary</button>
-    </div>
+    <h1>My Account</h1>
 
-    <div class="library-filters">
+    <div class="panel" id="authBox">
 
-        <div class="filter-row">
-            <button>All regions</button>
-            <button>America</button>
-            <button>Korea</button>
-            <button>U.K</button>
-            <button>Japan</button>
-            <button>Thailand</button>
-            <button>Europe</button>
-            <button>China</button>
-            <button>India</button>
+        <h2 id="formTitle">Login to MovieBox</h2>
+
+        <div id="nameField" style="display:none">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" id="name" placeholder="Enter your name">
         </div>
 
-        <div class="filter-row">
-            <button>All Categories</button>
-            <button>Romance</button>
-            <button>Action</button>
-            <button>Fantasy</button>
-            <button>Animation</button>
-            <button>Suspense</button>
-            <button>Sci-Fi</button>
-            <button>Horror</button>
-            <button>Comedy</button>
-        </div>
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="email" type="email" placeholder="Enter email">
 
-        <div class="filter-row">
-            <button class="active">Popularity</button>
-            <button>Recent</button>
-            <button>High Rating</button>
-        </div>
+        <label class="form-label">Password</label>
+        <input class="form-input" id="password" type="password" placeholder="Enter password">
 
-    </div>
+        <label class="form-label">
+            <input type="checkbox" id="showPassword">
+            Show password
+        </label>
 
-    <h2>Explore Movies</h2>
+        <button class="form-button" id="submitAuth">Login</button>
 
-    <div id="libraryMovieContainer" class="library-grid">
-        <p>Loading movies...</p>
-    </div>
-
-</section>
-</section><section class="section" id="categories">
-    <h2>Explore Categories</h2><div class="category-list">
-    <button class="active" data-genre="All">All</button>
-    <button data-genre="Action">Action</button>
-    <button data-genre="Comedy">Comedy</button>
-    <button data-genre="Adventure">Adventure</button>
-    <button data-genre="Romance">Romance</button>
-    <button data-genre="Sci-Fi">Sci-Fi</button>
-    <button data-genre="Drama">Drama</button>
-</div>
-
-</section><section class="section" id="movies">
-    <h2>🔥 Popular Movies</h2><div class="movie-container" id="movieContainer">
-    <p>Loading movies...</p>
-</div>
-<section id="watchlistSection" style="display:none;">
-    <h2>❤️ My Watchlist</h2>
-   <button id="backToMovies">← Back to Movies</button>
-    <div id="watchlistContainer" class="movie-container"></div>
-</section>
-</section><p id="adminStatus" style="padding:15px; color:#ff7777;"></p><section class="admin" id="adminDashboard">
-    <h2>⚙ MovieBox Admin Dashboard</h2>
-    <p>Manage your authorised movie catalogue here.</p><h3>Add a Movie</h3>
-
-<form id="movieForm">
-    <input id="movieTitle" placeholder="Movie title" required>
-
-    <textarea id="movieDescription"
-        placeholder="Movie description" required></textarea>
-
-    <input id="moviePoster" type="url"
-        placeholder="Movie poster image URL" required>
-
-    <input id="movieVideo" type="url"
-        placeholder="Authorised video URL" required>
-
-    <select id="movieGenre" required>
-        <option value="">Select Category</option>
-        <option>Action</option>
-        <option>Comedy</option>
-        <option>Adventure</option>
-        <option>Romance</option>
-        <option>Sci-Fi</option>
-        <option>Drama</option>
-    </select>
-
-    <input id="movieYear" type="number"
-        placeholder="Release year" min="1888" max="2100" required>
-   <label for="movieRating">Movie Rating (0–5)</label>
-
-<input
-    type="number"
-    id="movieRating"
-    min="0"
-    max="5"
-    step="0.1"
-    placeholder="Example: 4.5"
->
-
-    <button type="submit">Add Movie</button>
-    <p id="adminMessage"></p>
-</form>
-
-<h3>Manage Movies</h3>
-<div id="adminMovieList"></div>
-
-</section>
-   <!-- MOVIE DETAILS WINDOW -->
-<div id="movieDetails" class="movie-details">
-
-    <div class="details-content">
-
-        <button id="closeDetails" class="close-details">
-            ✕ Close
+        <button class="form-button" id="googleLogin"
+                style="background:#30303b">
+            Continue with Google
         </button>
 
-        <img id="detailsPoster" src="" alt="Movie poster">
+        <p class="message" id="accountMessage"></p>
 
-        <h2 id="detailsTitle"></h2>
-
-        <p id="detailsGenre"></p>
-
-        <p id="detailsRating"></p>
-
-        <p id="detailsDescription"></p>
-       <div class="recommendations-section">
-    <h3>🎬 You May Also Like</h3>
-    <div id="recommendations" class="recommendations"></div>
-       </div>
-
-        <button id="detailsWatchButton">
-            ▶ Watch Now
+        <button class="text-button" id="switchMode">
+            Create a new account
         </button>
 
     </div>
 
+    <div class="panel" id="loggedIn" style="display:none">
+        <h2>Welcome!</h2>
+        <p id="profileName"></p>
+        <p id="profileEmail" style="color:#aaa;margin-top:8px"></p>
+
+        <button class="form-button" onclick="openWatchlist()">
+            My Watchlist
+        </button>
+
+        <button class="form-button" id="logoutButton"
+                style="background:#33333e">
+            Logout
+        </button>
+    </div>
+
+    <div id="adminDashboard" class="panel">
+
+        <h2>Administrator Dashboard</h2>
+
+        <form id="movieForm">
+
+            <label class="form-label">Movie Title</label>
+            <input class="form-input" id="movieTitle" required>
+
+            <label class="form-label">Description</label>
+            <textarea class="form-input" id="movieDescription" required></textarea>
+
+            <label class="form-label">Poster Image URL</label>
+            <input class="form-input" id="moviePoster" type="url" required>
+
+            <label class="form-label">Authorised Video URL</label>
+            <input class="form-input" id="movieVideo" type="url" required>
+
+            <label class="form-label">Genre</label>
+            <select class="form-input" id="movieGenre">
+                <option>Action</option>
+                <option>Comedy</option>
+                <option>Adventure</option>
+                <option>Romance</option>
+                <option>Sci-Fi</option>
+                <option>Drama</option>
+                <option>Shorts</option>
+            </select>
+
+            <label class="form-label">Type</label>
+            <select class="form-input" id="movieType">
+                <option value="Movie">Movie</option>
+                <option value="Short">Short</option>
+            </select>
+
+            <label class="form-label">Year</label>
+            <input class="form-input" id="movieYear" type="number">
+
+            <label class="form-label">Rating (0–5)</label>
+            <input class="form-input" id="movieRating"
+                   type="number" min="0" max="5" step="0.1">
+
+            <button class="form-button" type="submit">Add Movie</button>
+
+        </form>
+
+        <h3 style="margin-top:25px">Manage Movies</h3>
+        <div id="adminMovieList"></div>
+
+    </div>
+
+</section>
+
+<!-- WATCHLIST -->
+<section class="page" id="watchlistPage">
+    <button class="secondary-btn" onclick="showPage('profile')">
+        ← Back to Account
+    </button>
+
+    <h1 class="section-title">My Watchlist</h1>
+
+    <div class="movie-grid" id="watchlistContainer"></div>
+</section>
+
+<footer>
+    © 2026 MovieBox. All rights reserved.
+</footer>
+
+<!-- MOVIE DETAILS -->
+<div class="overlay" id="movieDetails">
+    <div class="overlay-content">
+
+        <button class="close-btn" id="closeDetails">Close</button>
+
+        <div class="details-layout">
+            <img id="detailsPoster" src="" alt="Movie poster">
+
+            <div>
+                <h1 id="detailsTitle"></h1>
+                <p id="detailsGenre"></p>
+                <p id="detailsRating"></p>
+                <p id="detailsDescription"></p>
+
+                <button class="primary-btn" id="detailsWatchButton">
+                    Watch Now
+                </button>
+
+                <button class="secondary-btn" id="detailsSaveButton">
+                    + Watchlist
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-title">You May Also Like</h2>
+        <div class="movie-grid" id="recommendations"></div>
+
+    </div>
 </div>
-   <div class="player" id="player">
-    <button id="closePlayer">✕ Close Player</button>
 
-    <video id="videoPlayer" controls playsinline></video>
+<!-- VIDEO PLAYER -->
+<div class="overlay" id="player">
+    <div class="overlay-content">
 
-    <iframe
-    id="youtubePlayer"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen>
-</iframe>
+        <button class="close-btn" id="closePlayer">Close Player</button>
+
+        <video id="videoPlayer" controls style="display:none"></video>
+
+        <iframe id="youtubePlayer"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowfullscreen
+                style="display:none"></iframe>
+
+    </div>
 </div>
-   <!-- BOTTOM NAVIGATION -->
 
-<div class="bottom-navigation">
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-navigation">
 
     <button class="bottom-nav-item active" data-page="home">
-        <span>⌂</span>
-        <small>Home</small>
+        <span>⌂</span>Home
     </button>
 
     <button class="bottom-nav-item" data-page="library">
-        <span>▦</span>
-        <small>Library</small>
+        <span>▣</span>Library
     </button>
 
     <button class="bottom-nav-item" data-page="shorts">
-        <span>▶</span>
-        <small>Shorts</small>
+        <span>▶</span>Shorts
     </button>
 
     <button class="bottom-nav-item" data-page="downloads">
-        <span>⇩</span>
-        <small>Downloads</small>
+        <span>↓</span>Downloads
     </button>
 
     <button class="bottom-nav-item" data-page="profile">
-        <span>♟</span>
-        <small>Me</small>
+        <span>●</span>Me
     </button>
 
-</div>
+</nav>
 
-<!-- EXTRA PAGES -->
 
-<section id="shortsPage" class="extra-page">
-    <h2>🎬 Shorts</h2>
-    <p>Discover short videos on MovieBox.</p>
-</section>
-
-<section id="downloadsPage" class="extra-page">
-    <h2>⬇️ Downloads</h2>
-    <p>Your downloaded movies will appear here.</p>
-</section>
-<section id="profilePage" class="extra-page">
-
-    <h2>👤 My Profile</h2>
-
-    <p id="profilePageName">Welcome to MovieBox!</p>
-
-    <div class="profile-actions">
-
-        <button id="accountButton">
-            👤 Account Settings
-        </button>
-
-        <button id="watchlistTab">
-            ❤️ My Watchlist
-        </button>
-
-    </div>
-
-    <div class="account-area">
-        <div class="account-menu" id="accountMenu">
-
-            <div id="loggedOut">
-                <div class="auth-box" id="authBox">
-                    <h3 id="formTitle">Welcome Back</h3>
-
-                    <input id="name" placeholder="Full Name" style="display:none">
-                    <input id="email" type="email" placeholder="Email Address">
-                    <input id="password" type="password" placeholder="Password">
-
-                    <button id="showPassword" class="secondary">
-                        Show Password
-                    </button>
-
-                    <button id="submitAuth">Login</button>
-                    <button id="googleLogin" class="secondary">
-                        Continue with Google
-                    </button>
-
-                    <p id="switchText">
-                        New to MovieBox?
-                        <a id="switchMode">Create Account</a>
-                    </p>
-
-                    <p id="accountMessage"></p>
-                </div>
-            </div>
-
-            <div id="loggedIn" style="display:none">
-                <h3>My Account</h3>
-                <p id="profileName"></p>
-                <p id="profileEmail"></p>
-                <button id="logoutButton">Logout</button>
-            </div>
-
-        </div>
-    </div>
-
-</section>
-
-   <footer>
-    <h2>MOVIEBOX</h2>
-    <p>Discover. Watch. Enjoy.</p>
-    <p>© 2026 MovieBox</p>
-</footer><script type="module">
+<script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1370,6 +775,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
+/* FIREBASE CONFIGURATION */
+
 const firebaseConfig = {
     apiKey: "AIzaSyCojhflfjp7QtERCPFrvIsHQCniqkQGhkE",
     authDomain: "movie-box-ae854.firebaseapp.com",
@@ -1384,79 +791,556 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
-const $ = id => document.getElementById(id);
-
-let registerMode = false;
-let movies = [];
+let currentUser = null;
 let isAdmin = false;
+let movies = [];
+let selectedMovie = null;
+let isRegistering = false;
+let currentGenre = "All";
 
 
-/* ACCOUNT DROPDOWN */
+/* PAGE NAVIGATION */
 
-$("accountButton").addEventListener("click", () => {
-    $("accountMenu").classList.toggle("show");
-});
+const pages = [
+    "home",
+    "library",
+    "shorts",
+    "downloads",
+    "profile",
+    "watchlist"
+];
 
-document.addEventListener("click", event => {
-    if (!event.target.closest(".account-area")) {
-        $("accountMenu").classList.remove("show");
-    }
-});
+window.showPage = function(page) {
 
-
-/* LOGIN AND REGISTER SWITCH */
-
-function updateAuthForm() {
-    $("formTitle").textContent =
-        registerMode ? "Create Account" : "Welcome Back";
-
-    $("submitAuth").textContent =
-        registerMode ? "Register" : "Login";
-
-    $("name").style.display =
-        registerMode ? "block" : "none";
-
-    $("switchText").innerHTML = registerMode
-        ? 'Already have an account? <a id="switchMode">Login</a>'
-        : 'New to MovieBox? <a id="switchMode">Create Account</a>';
-
-    $("switchMode").addEventListener("click", () => {
-        registerMode = !registerMode;
-        updateAuthForm();
+    pages.forEach(name => {
+        const element = document.getElementById(name + "Page");
+        if (element) element.classList.remove("active");
     });
+
+    const selected = document.getElementById(page + "Page");
+
+    if (selected) selected.classList.add("active");
+
+    document.querySelectorAll(".bottom-nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    if (page === "watchlist") loadWatchlist();
+};
+
+document.querySelectorAll(".bottom-nav-item").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+
+/* MOVIE DISPLAY */
+
+function displayMovies(list, containerId) {
+
+    const container = document.getElementById(containerId);
+
+    if (!list.length) {
+        container.innerHTML =
+            '<p class="empty-message">No movies available yet.</p>';
+        return;
+    }
+
+    container.innerHTML = list.map(movie => `
+
+        <div class="movie-card">
+
+            <img
+                src="${escapeHTML(movie.poster || "")}"
+                alt="${escapeHTML(movie.title)}"
+                onerror="this.src='https://placehold.co/300x450/17171f/ffffff?text=MovieBox'"
+            >
+
+            <div class="movie-info">
+
+                <h3>${escapeHTML(movie.title)}</h3>
+
+                <p>
+                    ${escapeHTML(movie.genre || "General")}
+                    • ${escapeHTML(String(movie.year || ""))}
+                </p>
+
+                <p>⭐ ${Number(movie.rating || 0).toFixed(1)}</p>
+
+                <div class="movie-actions">
+
+                    <button class="watch-btn"
+                        onclick="playMovieById('${movie.id}')">
+                        Watch
+                    </button>
+
+                    <button onclick="viewDetails('${movie.id}')">
+                        Details
+                    </button>
+
+                    <button onclick="saveMovie('${movie.id}')">
+                        + Save
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    `).join("");
 }
 
-$("switchMode").addEventListener("click", () => {
-    registerMode = !registerMode;
-    updateAuthForm();
-});
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function renderAll() {
+
+    let list = [...movies];
+
+    if (currentGenre !== "All") {
+        list = list.filter(movie =>
+            (movie.genre || "").toLowerCase() === currentGenre.toLowerCase()
+        );
+    }
+
+    const search = document.getElementById("searchInput").value
+        .toLowerCase().trim();
+
+    if (search) {
+        list = list.filter(movie =>
+            [movie.title, movie.genre, movie.description, movie.year]
+                .some(value => String(value || "").toLowerCase().includes(search))
+        );
+    }
+
+    displayMovies(list, "movieContainer");
+
+    let libraryList = [...list];
+
+    const genre = document.getElementById("genreFilter").value;
+    const type = document.getElementById("typeFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+
+    if (genre !== "All") {
+        libraryList = libraryList.filter(movie => movie.genre === genre);
+    }
+
+    if (type !== "All") {
+        libraryList = libraryList.filter(movie => movie.type === type);
+    }
+
+    if (sort === "rating") {
+        libraryList.sort((a, b) =>
+            Number(b.rating || 0) - Number(a.rating || 0)
+        );
+    }
+
+    if (sort === "recent") {
+        libraryList.sort((a, b) =>
+            getDate(b) - getDate(a)
+        );
+    }
+
+    displayMovies(libraryList, "libraryMovieContainer");
+
+    const shorts = movies.filter(movie =>
+        movie.type === "Short" ||
+        (movie.genre || "").toLowerCase() === "shorts"
+    );
+
+    displayMovies(shorts, "shortsContainer");
+}
+
+function getDate(movie) {
+    if (movie.createdAt?.toMillis) {
+        return movie.createdAt.toMillis();
+    }
+
+    return 0;
+}
 
 
-/* PASSWORD VISIBILITY */
+/* LOAD MOVIES FROM FIRESTORE */
 
-$("showPassword").addEventListener("click", () => {
-    const input = $("password");
-
-    input.type = input.type === "password" ? "text" : "password";
-
-    $("showPassword").textContent =
-        input.type === "password" ? "Show Password" : "Hide Password";
-});
-
-
-/* EMAIL LOGIN AND REGISTRATION */
-
-$("submitAuth").addEventListener("click", async () => {
-    const email = $("email").value.trim();
-    const password = $("password").value;
-    const name = $("name").value.trim();
-
-    $("accountMessage").textContent = "Please wait...";
+async function loadMovies() {
 
     try {
-        if (registerMode) {
+
+        const snapshot = await getDocs(collection(db, "movies"));
+
+        movies = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        renderAll();
+        displayAdminMovies();
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("movieContainer").innerHTML =
+            '<p class="empty-message">Could not load movies. Check your internet connection and Firestore rules.</p>';
+    }
+}
+
+
+/* SEARCH AND FILTERS */
+
+document.getElementById("searchInput").addEventListener("input", renderAll);
+
+document.getElementById("genreFilter").addEventListener("change", renderAll);
+document.getElementById("sortFilter").addEventListener("change", renderAll);
+document.getElementById("typeFilter").addEventListener("change", renderAll);
+
+window.chooseGenre = function(genre, button) {
+
+    currentGenre = genre;
+
+    document.querySelectorAll(".category-btn").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderAll();
+};
+
+
+/* MOVIE DETAILS */
+
+window.viewDetails = function(id) {
+
+    const movie = movies.find(item => item.id === id);
+
+    if (!movie) return;
+
+    selectedMovie = movie;
+
+    document.getElementById("detailsPoster").src = movie.poster || "";
+    document.getElementById("detailsTitle").textContent = movie.title || "";
+    document.getElementById("detailsGenre").textContent =
+        "Genre: " + (movie.genre || "General");
+
+    document.getElementById("detailsRating").textContent =
+        "⭐ " + Number(movie.rating || 0).toFixed(1);
+
+    document.getElementById("detailsDescription").textContent =
+        movie.description || "No description available.";
+
+    document.getElementById("movieDetails").classList.add("active");
+
+    document.getElementById("recommendations").innerHTML = "";
+
+    const recommendations = movies.filter(item =>
+        item.id !== id && item.genre === movie.genre
+    ).slice(0, 4);
+
+    recommendations.forEach(item => {
+        const button = document.createElement("button");
+        button.className = "secondary-btn";
+        button.style.margin = "5px";
+        button.textContent = item.title;
+        button.onclick = () => viewDetails(item.id);
+
+        document.getElementById("recommendations").appendChild(button);
+    });
+
+};
+
+document.getElementById("closeDetails").onclick = () => {
+    document.getElementById("movieDetails").classList.remove("active");
+};
+
+document.getElementById("detailsWatchButton").onclick = () => {
+    if (selectedMovie) playMovie(selectedMovie.video);
+};
+
+document.getElementById("detailsSaveButton").onclick = () => {
+    if (selectedMovie) saveMovie(selectedMovie.id);
+};
+
+
+/* VIDEO PLAYER */
+
+window.playMovieById = function(id) {
+
+    const movie = movies.find(item => item.id === id);
+
+    if (movie) playMovie(movie.video);
+};
+
+function playMovie(url) {
+
+    if (!url) {
+        alert("This movie has no video link yet.");
+        return;
+    }
+
+    const video = document.getElementById("videoPlayer");
+    const iframe = document.getElementById("youtubePlayer");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    iframe.src = "";
+
+    const youtubeId = getYouTubeId(url);
+
+    if (youtubeId) {
+
+        iframe.style.display = "block";
+        video.style.display = "none";
+
+        iframe.src =
+            "https://www.youtube.com/embed/" + youtubeId + "?autoplay=1";
+
+    } else {
+
+        iframe.style.display = "none";
+        video.style.display = "block";
+
+        video.src = url;
+        video.play().catch(() => {});
+    }
+
+    document.getElementById("player").classList.add("active");
+}
+
+function getYouTubeId(url) {
+
+    try {
+
+        const parsed = new URL(url);
+
+        if (parsed.hostname.includes("youtu.be")) {
+            return parsed.pathname.slice(1);
+        }
+
+        if (parsed.hostname.includes("youtube.com")) {
+
+            if (parsed.pathname === "/watch") {
+                return parsed.searchParams.get("v");
+            }
+
+            if (parsed.pathname.startsWith("/embed/")) {
+                return parsed.pathname.split("/")[2];
+            }
+        }
+
+    } catch (error) {
+        return null;
+    }
+
+    return null;
+}
+
+document.getElementById("closePlayer").onclick = closePlayer;
+
+function closePlayer() {
+
+    const video = document.getElementById("videoPlayer");
+    const iframe = document.getElementById("youtubePlayer");
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    iframe.src = "";
+
+    document.getElementById("player").classList.remove("active");
+}
+
+
+/* WATCHLIST */
+
+window.saveMovie = async function(id) {
+
+    if (!currentUser) {
+        alert("Please login before saving movies.");
+        showPage("profile");
+        return;
+    }
+
+    const movie = movies.find(item => item.id === id);
+
+    if (!movie) return;
+
+    try {
+
+        await setDoc(
+            doc(db, "users", currentUser.uid, "watchlist", id),
+            {
+                title: movie.title,
+                poster: movie.poster,
+                genre: movie.genre,
+                year: movie.year,
+                video: movie.video,
+                description: movie.description,
+                rating: movie.rating,
+                movieId: id,
+                savedAt: serverTimestamp()
+            }
+        );
+
+        alert("Movie saved to your Watchlist!");
+
+    } catch (error) {
+        console.error(error);
+        alert("Could not save movie. Check your Firestore rules.");
+    }
+};
+
+window.openWatchlist = function() {
+
+    if (!currentUser) {
+        alert("Please login first.");
+        return;
+    }
+
+    showPage("watchlist");
+};
+
+async function loadWatchlist() {
+
+    const container = document.getElementById("watchlistContainer");
+
+    if (!currentUser) {
+        container.innerHTML =
+            '<p class="empty-message">Please login to view your Watchlist.</p>';
+        return;
+    }
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db, "users", currentUser.uid, "watchlist")
+        );
+
+        const savedMovies = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        if (!savedMovies.length) {
+            container.innerHTML =
+                '<p class="empty-message">Your Watchlist is empty.</p>';
+            return;
+        }
+
+        container.innerHTML = savedMovies.map(movie => `
+
+            <div class="movie-card">
+
+                <img src="${escapeHTML(movie.poster || "")}"
+                     alt="${escapeHTML(movie.title)}">
+
+                <div class="movie-info">
+                    <h3>${escapeHTML(movie.title)}</h3>
+
+                    <div class="movie-actions">
+
+                        <button class="watch-btn"
+                            onclick="playMovieById('${movie.movieId}')">
+                            Watch
+                        </button>
+
+                        <button onclick="removeSavedMovie('${movie.id}')">
+                            Remove
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        `).join("");
+
+    } catch (error) {
+        console.error(error);
+        container.innerHTML =
+            '<p class="empty-message">Could not load your Watchlist.</p>';
+    }
+}
+
+window.removeSavedMovie = async function(id) {
+
+    if (!currentUser) return;
+
+    try {
+
+        await deleteDoc(
+            doc(db, "users", currentUser.uid, "watchlist", id)
+        );
+
+        loadWatchlist();
+
+    } catch (error) {
+        alert("Could not remove this movie.");
+    }
+};
+
+
+/* AUTHENTICATION */
+
+const authBox = document.getElementById("authBox");
+const loggedIn = document.getElementById("loggedIn");
+const accountMessage = document.getElementById("accountMessage");
+
+document.getElementById("showPassword").addEventListener("change", event => {
+    document.getElementById("password").type =
+        event.target.checked ? "text" : "password";
+});
+
+document.getElementById("switchMode").addEventListener("click", () => {
+
+    isRegistering = !isRegistering;
+
+    document.getElementById("formTitle").textContent =
+        isRegistering ? "Create Account" : "Login to MovieBox";
+
+    document.getElementById("submitAuth").textContent =
+        isRegistering ? "Register" : "Login";
+
+    document.getElementById("switchMode").textContent =
+        isRegistering ? "Already have an account? Login" :
+        "Create a new account";
+
+    document.getElementById("nameField").style.display =
+        isRegistering ? "block" : "none";
+
+    accountMessage.textContent = "";
+});
+
+document.getElementById("submitAuth").addEventListener("click", async () => {
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
+
+    if (!email || !password) {
+        accountMessage.textContent = "Enter your email and password.";
+        return;
+    }
+
+    try {
+
+        if (isRegistering) {
+
             if (!name) {
-                throw new Error("Enter your full name.");
+                accountMessage.textContent = "Enter your name.";
+                return;
             }
 
             const result = await createUserWithEmailAndPassword(
@@ -1467,805 +1351,198 @@ $("submitAuth").addEventListener("click", async () => {
                 displayName: name
             });
 
+            accountMessage.textContent = "Account created successfully.";
+
         } else {
+
             await signInWithEmailAndPassword(auth, email, password);
+
+            accountMessage.textContent = "Login successful.";
         }
 
-        $("accountMessage").textContent = "Successful!";
-
     } catch (error) {
-        $("accountMessage").textContent = error.message;
+
+        accountMessage.textContent = error.message;
     }
 });
 
 
 /* GOOGLE LOGIN */
 
-$("googleLogin").addEventListener("click", async () => {
+document.getElementById("googleLogin").addEventListener("click", async () => {
+
     try {
         await signInWithPopup(auth, provider);
     } catch (error) {
-        $("accountMessage").textContent = error.message;
+        accountMessage.textContent = error.message;
     }
 });
 
 
 /* LOGOUT */
 
-$("logoutButton").addEventListener("click", async () => {
-    await signOut(auth);
+document.getElementById("logoutButton").addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        showPage("home");
+    } catch (error) {
+        alert(error.message);
+    }
 });
 
 
-/* LOAD MOVIES FROM FIRESTORE */
-
-async function loadMovies() {
-    try {
-        const snapshot = await getDocs(collection(db, "movies"));
-
-        movies = snapshot.docs.map(item => ({
-            id: item.id,
-            ...item.data()
-        }));
-
-        displayMovies(movies);
-
-        if (movies.length === 0) {
-            $("movieContainer").innerHTML =
-                "<p>No movies available yet.</p>";
-        }
-
-    } catch (error) {
-        console.error("Loading movies error:", error);
-
-        $("movieContainer").innerHTML =
-            "<p>Unable to load movies: " + error.message + "</p>";
-    }
-}
-   /* LOAD USER WATCHLIST */
-  
-async function loadWatchlist() {
-    if (!auth.currentUser) {
-        alert("Please log in first.");
-        return;
-    }
-
-    const container = $("watchlistContainer");
-    container.innerHTML = "<p>Loading watchlist...</p>";
-
-    try {
-        const watchlistRef = collection(
-            db,
-            "users",
-            auth.currentUser.uid,
-            "watchlist"
-        );
-
-        const snapshot = await getDocs(watchlistRef);
-
-        container.innerHTML = "";
-
-        if (snapshot.empty) {
-            container.innerHTML =
-                "<p>Your watchlist is empty.</p>";
-            return;
-        }
-
-        snapshot.forEach(item => {
-            const movie = item.data();
-
-            const card = document.createElement("div");
-            card.className = "movie-card";
-
-            const image = document.createElement("img");
-            image.src = movie.poster || "";
-            image.alt = movie.title || "Movie poster";
-
-            const title = document.createElement("h3");
-            title.textContent = movie.title || "Untitled";
-
-            const removeButton = document.createElement("button");
-            removeButton.textContent = "Remove from Watchlist";
-
-            removeButton.addEventListener("click", async () => {
-    try {
-        await deleteDoc(item.ref);
-        await loadWatchlist();
-    } catch (error) {
-        console.error(error);
-        alert("Unable to remove movie: " + error.message);
-    }
-});
-
-            card.append(image, title, removeButton);
-            container.append(card);
-        });
-
-    } catch (error) {
-        console.error(error);
-        container.innerHTML =
-            "<p>Unable to load watchlist.</p>";
-    }
-   }
-  /* OPEN WATCHLIST FROM PROFILE */
-
-$("watchlistTab").addEventListener("click", async () => {
-
-    if (!auth.currentUser) {
-        alert("Please log in first.");
-        $("accountMenu").classList.add("show");
-        return;
-    }
-
-    $("profilePage").style.display = "none";
-
-    $("home").style.display = "none";
-    $("categories").style.display = "none";
-    $("movies").style.display = "block";
-
-    $("movieContainer").style.display = "none";
-    $("watchlistSection").style.display = "block";
-
-    await loadWatchlist();
-
-}); 
-   
-/* BACK TO MOVIES */
-
-$("backToMovies").addEventListener("click", () => {
-
-    $("watchlistSection").style.display = "none";
-    $("movieContainer").style.display = "grid";
-
-    showPage("home");
-
-});
-
-/* AUTHENTICATION AND ADMIN CHECK */
+/* AUTH STATE */
 
 onAuthStateChanged(auth, async user => {
 
-    if (user) {
-        $("loggedOut").style.display = "none";
-        $("loggedIn").style.display = "block";
+    currentUser = user;
+    isAdmin = false;
 
-        $("profileName").textContent =
+    if (user) {
+
+        authBox.style.display = "none";
+        loggedIn.style.display = "block";
+
+        document.getElementById("profileName").textContent =
             "Name: " + (user.displayName || "MovieBox User");
 
-        $("profileEmail").textContent =
+        document.getElementById("profileEmail").textContent =
             "Email: " + user.email;
 
-        $("adminStatus").textContent =
-            "Checking administrator access...";
-
         try {
-            console.log("Current User UID:", user.uid);
 
             const adminDoc = await getDoc(
                 doc(db, "admins", user.uid)
             );
 
-            console.log("Admin document data:", adminDoc.data());
-            console.log("Admin document exists:", adminDoc.exists());
-
             isAdmin = adminDoc.exists() &&
                 adminDoc.data().role === "admin";
 
-            $("adminDashboard").style.display =
-                isAdmin ? "block" : "none";
-
-            if (isAdmin) {
-                $("adminStatus").textContent =
-                    "Administrator access confirmed!";
-
-                $("adminMessage").textContent =
-                    "Welcome, Administrator!";
-
-                await loadAdminMovies();
-
-            } else {
-                $("adminStatus").textContent =
-                    "Admin access not confirmed. Check your Firestore admins document and role.";
-            }
-
         } catch (error) {
-            isAdmin = false;
-            $("adminDashboard").style.display = "none";
-
-            $("adminStatus").textContent =
-                "Admin check failed: " + error.message;
-
-            console.error("Admin check error:", error);
+            console.error(error);
         }
+
+        document.getElementById("adminDashboard").style.display =
+            isAdmin ? "block" : "none";
 
     } else {
-        $("loggedOut").style.display = "block";
-        $("authBox").style.display = "block";
-        $("loggedIn").style.display = "none";
-        $("adminDashboard").style.display = "none";
 
-        $("adminStatus").textContent = "";
+        authBox.style.display = "block";
+        loggedIn.style.display = "none";
 
-        isAdmin = false;
+        document.getElementById("adminDashboard").style.display = "none";
     }
+
+    if (document.getElementById("watchlistPage").classList.contains("active")) {
+        loadWatchlist();
+    }
+
 });
 
 
-/* DISPLAY MOVIES */
+/* ADMIN: ADD MOVIE */
 
-function displayMovies(list) {
-    const container = $("movieContainer");
+document.getElementById("movieForm").addEventListener("submit", async event => {
 
-    container.innerHTML = "";
+    event.preventDefault();
 
-    list.forEach(movie => {
-        const card = document.createElement("div");
-        card.className = "movie-card";
-
-        // MOVIE POSTER
-        const image = document.createElement("img");
-        image.src = movie.poster || "";
-        image.alt = movie.title || "Movie poster";
-
-        // MOVIE INFORMATION
-        const info = document.createElement("div");
-        info.className = "movie-info";
-
-        const title = document.createElement("h3");
-        title.textContent = movie.title || "Untitled";
-
-        // GENRE AND YEAR
-        const details = document.createElement("p");
-        details.textContent =
-            (movie.genre || "Movie") + " • " + (movie.year || "Year unknown");
-
-        // MOVIE RATING
-        const ratingBox = document.createElement("div");
-        ratingBox.className = "movie-rating";
-
-        const rating = Number(movie.rating);
-
-        if (Number.isFinite(rating) && rating >= 0 && rating <= 5) {
-            const stars = "★".repeat(Math.round(rating)) +
-                          "☆".repeat(5 - Math.round(rating));
-
-            ratingBox.textContent = stars + " " + rating.toFixed(1) + "/5";
-        } else {
-            ratingBox.textContent = "☆☆☆☆☆ Not rated";
-        }
-
-        // WATCH BUTTON
-        const button = document.createElement("button");
-        button.textContent = "▶ Watch Now";
-
-        button.addEventListener("click", () => {
-            if (!auth.currentUser) {
-                alert("Please log in first.");
-                $("accountMenu").classList.add("show");
-                return;
-            }
-
-            playMovie(movie.video);
-        });
-
-        const detailsButton = document.createElement("button");
-
-detailsButton.textContent = "View Details";
-
-detailsButton.addEventListener("click", () => {
-    openMovieDetails(movie);
-});
-
-// ADD TO WATCHLIST BUTTON
-
-const watchlistButton = document.createElement("button");
-
-watchlistButton.textContent = "❤️ Add to Watchlist";
-
-watchlistButton.addEventListener("click", async () => {
-
-    if (!auth.currentUser) {
-        alert("Please log in first.");
-        $("accountMenu").classList.add("show");
+    if (!currentUser || !isAdmin) {
+        alert("Administrator access required.");
         return;
     }
 
-    try {
-        await setDoc(
-            doc(
-                db,
-                "users",
-                auth.currentUser.uid,
-                "watchlist",
-                movie.id
-            ),
-            {
-                title: movie.title,
-                poster: movie.poster,
-                genre: movie.genre,
-                year: movie.year,
-                video: movie.video,
-                addedAt: serverTimestamp()
-            }
-        );
+    const movie = {
 
-        watchlistButton.textContent = "❤️ Saved!";
+        title: document.getElementById("movieTitle").value.trim(),
+
+        description:
+            document.getElementById("movieDescription").value.trim(),
+
+        poster: document.getElementById("moviePoster").value.trim(),
+
+        video: document.getElementById("movieVideo").value.trim(),
+
+        genre: document.getElementById("movieGenre").value,
+
+        type: document.getElementById("movieType").value,
+
+        year: Number(document.getElementById("movieYear").value),
+
+        rating: Number(document.getElementById("movieRating").value || 0),
+
+        createdAt: serverTimestamp()
+    };
+
+    try {
+
+        await addDoc(collection(db, "movies"), movie);
+
+        alert("Movie added successfully!");
+
+        event.target.reset();
+
+        await loadMovies();
 
     } catch (error) {
         console.error(error);
-        alert("Unable to save movie: " + error.message);
+        alert("Could not add movie: " + error.message);
     }
+
 });
 
-info.append(
-    title,
-    details,
-    ratingBox,
-    detailsButton,
-    button,
-    watchlistButton
-);
-        card.append(image, info);
 
-        container.append(card);
-    });
-}
-   /* LIBRARY MOVIES */
+/* ADMIN: MANAGE MOVIES */
 
-function displayLibraryMovies(list) {
+function displayAdminMovies() {
 
-    const container = $("libraryMovieContainer");
+    const container = document.getElementById("adminMovieList");
 
-    container.innerHTML = "";
-
-    if (list.length === 0) {
-        container.innerHTML = "<p>No movies available.</p>";
-        return;
-    }
-
-    list.forEach(movie => {
-
-        const card = document.createElement("div");
-        card.className = "movie-card";
-
-        const image = document.createElement("img");
-        image.src = movie.poster || "";
-        image.alt = movie.title || "Movie poster";
-
-        const info = document.createElement("div");
-        info.className = "movie-info";
-
-        const title = document.createElement("h3");
-        title.textContent = movie.title || "Untitled";
-
-        const genre = document.createElement("p");
-        genre.textContent = movie.genre || "Movie";
-
-        const detailsButton = document.createElement("button");
-        detailsButton.textContent = "View Details";
-
-        detailsButton.addEventListener("click", () => {
-            openMovieDetails(movie);
-        });
-
-        info.append(title, genre, detailsButton);
-
-        card.append(image, info);
-
-        container.append(card);
-
-    });
-}
-
-
-/* WORKING BOTTOM NAVIGATION */
-
-function showPage(page) {
-
-    const pages = [
-        "home",
-        "library",
-        "shorts",
-        "downloads",
-        "profile"
-    ];
-
-    if (!pages.includes(page)) return;
-
-    // Hide all pages
-    $("home").style.display = "none";
-    $("categories").style.display = "none";
-    $("movies").style.display = "none";
-    $("libraryPage").style.display = "none";
-    $("shortsPage").style.display = "none";
-    $("downloadsPage").style.display = "none";
-    $("profilePage").style.display = "none";
-
-    // Show selected page
-    if (page === "home") {
-        $("home").style.display = "flex";
-        $("categories").style.display = "block";
-        $("movies").style.display = "block";
-    }
-
-    if (page === "library") {
-        $("libraryPage").style.display = "block";
-        displayLibraryMovies(movies);
-    }
-
-    if (page === "shorts") {
-        $("shortsPage").style.display = "block";
-    }
-
-    if (page === "downloads") {
-        $("downloadsPage").style.display = "block";
-    }
-
-    if (page === "profile") {
-        $("profilePage").style.display = "block";
-    }
-
-    // Admin dashboard only on Home
-    $("adminDashboard").style.display =
-        page === "home" && isAdmin ? "block" : "none";
-
-    $("adminStatus").style.display =
-        page === "home" && isAdmin ? "block" : "none";
-
-    // Update active button
-    document.querySelectorAll(".bottom-nav-item")
-        .forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.page === page
-            );
-        });
-
-}
-
-// Connect all five buttons
-document.querySelectorAll(".bottom-nav-item")
-    .forEach(button => {
-        button.addEventListener("click", () => {
-            showPage(button.dataset.page);
-        });
-    });
-
-// Start on Home
-showPage("home");
-/* OPEN MOVIE DETAILS */
-
-let selectedMovie = null;
-
-function openMovieDetails(movie) {
-    selectedMovie = movie;
-
-    $("detailsPoster").src = movie.poster || "";
-    $("detailsTitle").textContent = movie.title || "Untitled";
-    $("detailsGenre").textContent =
-        (movie.genre || "Movie") + " • " + (movie.year || "");
-
-    const rating = Number(movie.rating);
-
-    $("detailsRating").textContent =
-        Number.isFinite(rating) && movie.rating !== null
-        ? "⭐ " + rating.toFixed(1) + "/5"
-        : "Not rated";
-
-    $("detailsDescription").textContent =
-        movie.description || "No description available.";
-   // FIND SIMILAR MOVIES
-const recommendations = $("recommendations");
-recommendations.innerHTML = "";
-
-const similarMovies = movies.filter(item =>
-    item.genre &&
-    movie.genre &&
-    item.genre.toLowerCase() === movie.genre.toLowerCase() &&
-    item.title !== movie.title
-);
-
-if (similarMovies.length === 0) {
-    recommendations.textContent =
-        "No similar movies available yet.";
-} else {
-    similarMovies.slice(0, 4).forEach(item => {
-        const recommendation = document.createElement("div");
-        recommendation.className = "recommendation-card";
-
-        const poster = document.createElement("img");
-        poster.src = item.poster || "";
-        poster.alt = item.title || "Movie poster";
-
-        const title = document.createElement("p");
-        title.textContent = item.title || "Untitled";
-
-        recommendation.append(poster, title);
-
-        recommendation.addEventListener("click", () => {
-            openMovieDetails(item);
-        });
-
-        recommendations.append(recommendation);
-    });
-}
-
-    $("movieDetails").style.display = "flex";
-}
-
-$("closeDetails").addEventListener("click", () => {
-    $("movieDetails").style.display = "none";
-});
-
-$("detailsWatchButton").addEventListener("click", () => {
-    if (!selectedMovie) return;
-
-    if (!auth.currentUser) {
-        alert("Please log in first.");
-        $("accountMenu").classList.add("show");
-        return;
-    }
-
-    $("movieDetails").style.display = "none";
-    playMovie(selectedMovie.video);
-});
-/* ADD MOVIES */
-
-$("movieForm").addEventListener("submit", async event => {
-    event.preventDefault();
-
-    if (!auth.currentUser || !isAdmin) {
-        $("adminMessage").textContent =
-            "Administrator access required.";
-        return;
-    }
-
-    const rating = Number($("movieRating").value);
-
-    if (
-        $("movieRating").value.trim() !== "" &&
-        (!Number.isFinite(rating) || rating < 0 || rating > 5)
-    ) {
-        $("adminMessage").textContent =
-            "Rating must be between 0 and 5.";
-        return;
-    }
-
-    $("adminMessage").textContent = "Adding movie...";
-
-    try {
-        await addDoc(collection(db, "movies"), {
-            title: $("movieTitle").value.trim(),
-            description: $("movieDescription").value.trim(),
-            poster: $("moviePoster").value.trim(),
-            video: $("movieVideo").value.trim(),
-            genre: $("movieGenre").value,
-            year: Number($("movieYear").value),
-            rating: $("movieRating").value.trim() === ""
-                ? null
-                : rating,
-            createdAt: serverTimestamp()
-        });
-
-        $("movieForm").reset();
-
-        $("adminMessage").textContent =
-            "Movie added successfully!";
-
-        await loadMovies();
-        await loadAdminMovies();
-
-    } catch (error) {
-        $("adminMessage").textContent = error.message;
-        console.error("Add movie error:", error);
-    }
-});
-
-/* ADMIN MOVIE LIST */
-
-async function loadAdminMovies() {
     if (!isAdmin) return;
 
-    const list = $("adminMovieList");
-    list.innerHTML = "Loading...";
-
-    try {
-        const snapshot = await getDocs(collection(db, "movies"));
-
-        list.innerHTML = "";
-
-        snapshot.forEach(item => {
-            const movie = item.data();
-
-            const row = document.createElement("div");
-            row.className = "admin-movie";
-
-            const title = document.createElement("span");
-            title.textContent = movie.title || "Untitled";
-
-            const remove = document.createElement("button");
-            remove.textContent = "Delete";
-
-            remove.addEventListener("click", async () => {
-                if (!confirm("Delete this movie?")) return;
-
-                try {
-                    await deleteDoc(doc(db, "movies", item.id));
-
-                    await loadMovies();
-                    await loadAdminMovies();
-
-                } catch (error) {
-                    alert(error.message);
-                }
-            });
-
-            row.append(title, remove);
-            list.append(row);
-        });
-
-        if (snapshot.empty) {
-            list.textContent = "No movies have been added.";
-        }
-
-    } catch (error) {
-        console.error("Admin movie list error:", error);
-        list.textContent = "Unable to load admin movie list: " + error.message;
-    }
-}
-
-
-/* VIDEO PLAYER */
-
-function playMovie(url) {
-    if (!url) {
-        alert("Video is not available.");
+    if (!movies.length) {
+        container.innerHTML = "<p>No movies added yet.</p>";
         return;
     }
 
-    const video = $("videoPlayer");
-    const youtube = $("youtubePlayer");
+    container.innerHTML = movies.map(movie => `
 
-    // Check whether the link is from YouTube
-    let videoId = "";
+        <div class="admin-movie">
 
-    try {
-        const link = new URL(url);
+            <span>${escapeHTML(movie.title)}</span>
 
-        if (link.hostname === "youtu.be") {
-            videoId = link.pathname.substring(1);
-        }
+            <button class="delete-btn"
+                onclick="deleteMovie('${movie.id}')">
+                Delete
+            </button>
 
-        else if (
-            link.hostname.includes("youtube.com") &&
-            link.pathname === "/watch"
-        ) {
-            videoId = link.searchParams.get("v") || "";
-        }
+        </div>
 
-        else if (
-            link.hostname.includes("youtube.com") &&
-            link.pathname.startsWith("/embed/")
-        ) {
-            videoId = link.pathname.split("/")[2] || "";
-        }
-
-    } catch (error) {
-        console.log("Invalid video URL");
-    }
-
-    $("player").style.display = "flex";
-
-    if (videoId) {
-        // Play YouTube video
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-
-        video.style.display = "none";
-
-        youtube.style.display = "block";
-        youtube.src =
-            "https://www.youtube.com/embed/" +
-            encodeURIComponent(videoId) +
-            "?autoplay=1";
-
-    } else {
-        // Play direct video file
-        youtube.src = "";
-        youtube.style.display = "none";
-
-        video.style.display = "block";
-        video.src = url;
-
-        video.play().catch(error => {
-            console.log("Video playback issue:", error);
-        });
-    }
+    `).join("");
 }
 
-$("closePlayer").addEventListener("click", () => {
-    $("videoPlayer").pause();
-    $("videoPlayer").removeAttribute("src");
-    $("videoPlayer").load();
+window.deleteMovie = async function(id) {
 
-    $("youtubePlayer").src = "";
-    $("youtubePlayer").style.display = "none";
-
-    $("videoPlayer").style.display = "block";
-
-    $("player").style.display = "none";
-});
-
-
-/* SMART MOVIE SEARCH */
-
-$("search").addEventListener("input", event => {
-
-    const value = event.target.value
-        .toLowerCase()
-        .trim();
-
-    const filteredMovies = movies.filter(movie => {
-
-        const title = (movie.title || "").toLowerCase();
-        const genre = (movie.genre || "").toLowerCase();
-        const description = (movie.description || "").toLowerCase();
-        const year = String(movie.year || "");
-
-        return (
-            title.includes(value) ||
-            genre.includes(value) ||
-            description.includes(value) ||
-            year.includes(value)
-        );
-    });
-
-    displayMovies(filteredMovies);
-
-    // SHOW MESSAGE WHEN NO MOVIE IS FOUND
-    if (filteredMovies.length === 0) {
-        $("movieContainer").innerHTML = `
-            <div class="no-results">
-                <h3>🔍 No movies found</h3>
-                <p>Try another movie title, genre or year.</p>
-            </div>
-        `;
+    if (!isAdmin) {
+        alert("Administrator access required.");
+        return;
     }
-});
 
+    if (!confirm("Are you sure you want to delete this movie?")) {
+        return;
+    }
 
-/* CATEGORIES */
+    try {
 
-document.querySelectorAll("[data-genre]").forEach(button => {
+        await deleteDoc(doc(db, "movies", id));
 
-    button.addEventListener("click", () => {
+        alert("Movie deleted.");
 
-        document.querySelectorAll("[data-genre]")
-            .forEach(item => item.classList.remove("active"));
+        await loadMovies();
 
-        button.classList.add("active");
-
-        const genre = button.dataset.genre;
-
-        displayMovies(
-            genre === "All"
-                ? movies
-                : movies.filter(movie =>
-                    (movie.genre || "").toLowerCase() ===
-                    genre.toLowerCase()
-                )
-        );
-    });
-});
-
-
-/* SCROLL */
-
-window.goMovies = () => {
-    $("movies").scrollIntoView({
-        behavior: "smooth"
-    });
+    } catch (error) {
+        alert(error.message);
+    }
 };
 
 
@@ -2273,5 +1550,7 @@ window.goMovies = () => {
 
 loadMovies();
 
-</script></body>
+</script>
+
+</body>
 </html>
