@@ -1849,55 +1849,61 @@ function displayLibraryMovies(list) {
 }
 
 
-/* MAIN PAGE NAVIGATION */
+/* WORKING BOTTOM NAVIGATION */
 
 function showPage(page) {
 
-    // HOME
-    $("home").style.display =
-        page === "home" ? "flex" : "none";
+    const pages = [
+        "home",
+        "library",
+        "shorts",
+        "downloads",
+        "profile"
+    ];
 
-    $("categories").style.display =
-        page === "home" ? "block" : "none";
+    if (!pages.includes(page)) return;
 
-    $("movies").style.display =
-        page === "home" ? "block" : "none";
+    // Hide all pages
+    $("home").style.display = "none";
+    $("categories").style.display = "none";
+    $("movies").style.display = "none";
+    $("libraryPage").style.display = "none";
+    $("shortsPage").style.display = "none";
+    $("downloadsPage").style.display = "none";
+    $("profilePage").style.display = "none";
 
-    // LIBRARY
-    $("libraryPage").style.display =
-        page === "library" ? "block" : "none";
+    // Show selected page
+    if (page === "home") {
+        $("home").style.display = "flex";
+        $("categories").style.display = "block";
+        $("movies").style.display = "block";
+    }
 
-    // OTHER PAGES
-    $("shortsPage").style.display =
-        page === "shorts" ? "block" : "none";
+    if (page === "library") {
+        $("libraryPage").style.display = "block";
+        displayLibraryMovies(movies);
+    }
 
-    $("downloadsPage").style.display =
-        page === "downloads" ? "block" : "none";
+    if (page === "shorts") {
+        $("shortsPage").style.display = "block";
+    }
 
-    $("profilePage").style.display =
-        page === "profile" ? "block" : "none";
+    if (page === "downloads") {
+        $("downloadsPage").style.display = "block";
+    }
 
-    // ADMIN DASHBOARD
+    if (page === "profile") {
+        $("profilePage").style.display = "block";
+    }
+
+    // Admin dashboard only on Home
     $("adminDashboard").style.display =
         page === "home" && isAdmin ? "block" : "none";
 
     $("adminStatus").style.display =
         page === "home" && isAdmin ? "block" : "none";
 
-    // LOAD LIBRARY MOVIES
-    if (page === "library") {
-        displayLibraryMovies(movies);
-    }
-
-    // PROFILE
-    if (page === "profile") {
-        $("profilePageName").textContent =
-            auth.currentUser
-            ? "Welcome, " + (auth.currentUser.displayName || auth.currentUser.email)
-            : "Please log in to view your profile.";
-    }
-
-    // ACTIVE NAVIGATION
+    // Update active button
     document.querySelectorAll(".bottom-nav-item")
         .forEach(button => {
             button.classList.toggle(
@@ -1905,7 +1911,19 @@ function showPage(page) {
                 button.dataset.page === page
             );
         });
+
 }
+
+// Connect all five buttons
+document.querySelectorAll(".bottom-nav-item")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(button.dataset.page);
+        });
+    });
+
+// Start on Home
+showPage("home");
 /* OPEN MOVIE DETAILS */
 
 let selectedMovie = null;
