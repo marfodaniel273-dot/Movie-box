@@ -828,6 +828,86 @@ footer h2 {
     font-size: 13px;
     color: white;
 } 
+   /* MOVIEBOX STREAMING DESIGN */
+
+body {
+    background: #111;
+}
+
+/* HORIZONTAL MOVIE ROW */
+
+#movieContainer {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 20px;
+    scroll-behavior: smooth;
+}
+
+#movieContainer::-webkit-scrollbar {
+    height: 5px;
+}
+
+#movieContainer::-webkit-scrollbar-thumb {
+    background: #e83e9c;
+    border-radius: 10px;
+}
+
+/* MOVIE CARDS */
+
+#movieContainer .movie-card {
+    flex: 0 0 155px;
+    width: 155px;
+    border-radius: 10px;
+    background: #1c1c1c;
+    border: none;
+    overflow: hidden;
+}
+
+#movieContainer .movie-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+#movieContainer .movie-info {
+    padding: 10px;
+}
+
+#movieContainer .movie-info h3 {
+    font-size: 13px;
+    color: white;
+}
+
+#movieContainer .movie-info p {
+    font-size: 11px;
+}
+
+#movieContainer .movie-card button {
+    font-size: 11px;
+    padding: 9px;
+}
+
+/* SECTION HEADINGS */
+
+.section h2 {
+    border-left: 3px solid #e83e9c;
+    font-size: 21px;
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    #movieContainer .movie-card {
+        flex: 0 0 135px;
+        width: 135px;
+    }
+
+    #movieContainer .movie-card img {
+        height: 195px;
+    }
+}
 </style>
 </head><body><header>
     <div class="logo">MOVIEBOX</div><nav>
